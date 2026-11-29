@@ -1,12 +1,12 @@
 {
   agenix = {
-    lastModified = 1792507013;
-    lastModifiedDate = "20261020143653";
-    narHash = "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U=";
-    outPath = "/nix/store/qs2yy6phc2fs4zkww2cpi415hs1y4amz-source";
-    rev = "5e5b88a0c8e56f291a108c2fe9934054d9745b2e";
+    lastModified = 1795823210;
+    lastModifiedDate = "20261127234650";
+    narHash = "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk=";
+    outPath = "/nix/store/zy42sv09c4g912mj337s5d75qipnv5sn-source";
+    rev = "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28";
     revCount = 0;
-    shortRev = "5e5b88a";
+    shortRev = "60b6a60";
     submodules = false;
   };
   devshell = {
@@ -30,23 +30,23 @@
     submodules = false;
   };
   homebrew-cask = {
-    lastModified = 1795399072;
-    lastModifiedDate = "20261123015752";
-    narHash = "sha256-vnanRUylSKy0RURNWbalElJej7yUvm63IyduEqe6OeY=";
-    outPath = "/nix/store/gwdwcxj0mx8nx4x7fa64y7fp0wvbw5pb-source";
-    rev = "51c18c91e816824307e7fb0e7989edd6f960cb00";
+    lastModified = 1796022092;
+    lastModifiedDate = "20261130070132";
+    narHash = "sha256-eXU1j4tV3TatYS4HHOOn4kc6to741V6WQ61KYgd8Q5U=";
+    outPath = "/nix/store/aw7ippkckx1p6l8r7pz52izivfdfi26i-source";
+    rev = "14d1fd29b8c58935ed3d224c0d45ffe9051c1a47";
     revCount = 0;
-    shortRev = "51c18c9";
+    shortRev = "14d1fd2";
     submodules = false;
   };
   jovian-nixos = {
-    lastModified = 1795326651;
-    lastModifiedDate = "20261122055051";
-    narHash = "sha256-Pf0DeTP/uSf05+tkmxi95r7owLfB92evtOVmJGGHmgM=";
-    outPath = "/nix/store/acfylxr6cb2186m27g7m4198xc7cbd4s-source";
-    rev = "1069ce1dcac046b565cae5c0b2e5c5596a15c709";
+    lastModified = 1795879356;
+    lastModifiedDate = "20261128152236";
+    narHash = "sha256-3/5wIhAFoezOJL6gWHLlz+N4KEJxc4JlMnhjqwtTXm8=";
+    outPath = "/nix/store/xhi30sp7cazx2h01fmqvzwc2pmpwp41i-source";
+    rev = "0675c52b1fb3b358c5d4c835f8d879f1428f4c71";
     revCount = 0;
-    shortRev = "1069ce1";
+    shortRev = "0675c52";
     submodules = false;
   };
   my = {
@@ -60,33 +60,33 @@
     submodules = false;
   };
   nix-darwin = {
-    lastModified = 1795362611;
-    lastModifiedDate = "20261122155011";
-    narHash = "sha256-SoXB38d9V8dLuZXZDeOOSnRYf0UJuNxip1DKzfWSegU=";
-    outPath = "/nix/store/j4az1razrj85mmr20klby5s88wdxdgik-source";
-    rev = "51b12feb6a1d8b5229c336e34c271d3c506e223d";
+    lastModified = 1795823889;
+    lastModifiedDate = "20261127235809";
+    narHash = "sha256-mQd2EOLzNBpAmjgsyKXUEfN+HDihaOBn0SloEsKqhBE=";
+    outPath = "/nix/store/rj2447n6n76rq8i8r1mgf0sk2ds07n2l-source";
+    rev = "33a790d93bbc19b588dede9dd1c6052bcc2956e4";
     revCount = 0;
-    shortRev = "51b12fe";
+    shortRev = "33a790d";
     submodules = false;
   };
   nix-homebrew = {
-    lastModified = 1793543863;
-    lastModifiedDate = "20261101143743";
-    narHash = "sha256-oDYLVD8KGT/M57c8HziYSSj0le4wCyA+jZ7+/qUS91M=";
-    outPath = "/nix/store/z3ms0gc1mmfwf219jl2qnbfy6py2c0my-source";
-    rev = "52bc87da3f30c2261a6d1cfef3c892097b53daeb";
+    lastModified = 1795755327;
+    lastModifiedDate = "20261127045527";
+    narHash = "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=";
+    outPath = "/nix/store/nzbil4hipi24xs622jnh8nl06rmd5qiy-source";
+    rev = "b279e781fbfede43b2b20e7278cf3c5312ca3301";
     revCount = 0;
-    shortRev = "52bc87d";
+    shortRev = "b279e78";
     submodules = false;
   };
   nix-index-database = {
-    lastModified = 1795345257;
-    lastModifiedDate = "20261122110057";
-    narHash = "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY=";
-    outPath = "/nix/store/5ia3vxddq6405jwak822dvman70c7lxg-source";
-    rev = "905f3e6f1e78165e79457c0bbe7ec4b885a5fce1";
+    lastModified = 1796022594;
+    lastModifiedDate = "20261130070954";
+    narHash = "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=";
+    outPath = "/nix/store/avdgba5rwdann3znlwj49cvkb70naf13-source";
+    rev = "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5";
     revCount = 0;
-    shortRev = "905f3e6";
+    shortRev = "dc81432";
     submodules = false;
   };
   nix-on-droid = {
@@ -120,13 +120,13 @@
     submodules = false;
   };
   nixpkgs = {
-    lastModified = 1795234589;
-    lastModifiedDate = "20261121041629";
-    narHash = "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=";
-    outPath = "/nix/store/qbr8hmkwvspln5nbs1qch660cfba6a1z-source";
-    rev = "2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
+    lastModified = 1795911899;
+    lastModifiedDate = "20261129002459";
+    narHash = "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=";
+    outPath = "/nix/store/br706si4f8pzjms39n16gnwfbr6qmika-source";
+    rev = "e713fda5ec9fad59317d86214b1ee646a11896ea";
     revCount = 0;
-    shortRev = "2786a2a";
+    shortRev = "e713fda";
     submodules = false;
   };
 }
