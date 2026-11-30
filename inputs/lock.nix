@@ -50,13 +50,13 @@
     submodules = false;
   };
   my = {
-    lastModified = 1794988401;
-    lastModifiedDate = "20261118075321";
-    narHash = "sha256-7ZQS+h1YpughPAMc9BANsfpi7VgBtyLwP/UCxPW3lFM=";
-    outPath = "/nix/store/c6hqqrdbx87r55gvp5nljb12rb8a8qxg-source";
-    rev = "2392eab51469feda010bbe12cb97cf026d17f34c";
+    lastModified = 1796091372;
+    lastModifiedDate = "20261201021612";
+    narHash = "sha256-zhfMCXMjYdFHNJBh2MPWxJYmuPvR8Xl4Sznv8KRjy0U=";
+    outPath = "/nix/store/gl4azpylrgl39mgxx48hvl5hr71s5a30-source";
+    rev = "fa6fbab316ff5df59d6a8cbc89f68b30e89cb95d";
     revCount = 0;
-    shortRev = "2392eab";
+    shortRev = "fa6fbab";
     submodules = false;
   };
   nix-darwin = {
