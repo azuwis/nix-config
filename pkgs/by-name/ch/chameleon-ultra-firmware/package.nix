@@ -18,7 +18,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chameleon-${deviceType}-firmware";
-  version = "2.2.0-unstable-2026-10-20";
+  version = "2.2.0-unstable-2026-11-30";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -26,8 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "azuwis";
     repo = "ChameleonUltra";
-    rev = "3c88a75a54d1a26147dbf1c5d356655a2e6561b4";
-    hash = "sha256-Un+pKboidIynQ04Ud+qoJZg2bsZP6Xv0R06heEnT9uk=";
+    rev = "d6e815efc7fb0a39916e79ed544ac150dce83776";
+    hash = "sha256-/oP7cnC6Zk2HmRYZP/03XUTBLL8UBU5iiMrY15hVTrY=";
   };
 
   postPatch = ''
