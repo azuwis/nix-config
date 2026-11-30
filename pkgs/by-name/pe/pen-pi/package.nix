@@ -51,7 +51,7 @@
     '';
     superpowers =
       let
-        version = "7.0.1";
+        version = "7.0.2";
       in
       {
         inherit version;
@@ -60,7 +60,15 @@
         owner = "obra";
         repo = "superpowers";
         tag = "v${version}";
-        hash = "sha256-9+69YEdjdaDu5sWTyAbufSVcZgGD7h6wAq4nUVY2syE=";
+        hash = "sha256-GCS1wV6Sar3qjmPcJHaGswyH3iyoGnuXxNBfQ8dYQf0=";
+        # Drop the .pi extension from the package manifest so pi does not
+        # inject the using-superpowers bootstrap into every request.
+        # Mark every skill with disable-model-invocation so only /skill:name
+        # can invoke them.
+        postFetch = ''
+          substituteInPlace $out/package.json --replace-fail '"./.pi/extensions/superpowers.ts"' ""
+          find $out/skills -name SKILL.md -exec sed -i '1s/^---$/---\ndisable-model-invocation: true/' {} +
+        '';
       };
   },
 }:
