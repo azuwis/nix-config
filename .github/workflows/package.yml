@@ -39,23 +39,72 @@ jobs:
           ))) }}
     runs-on: ${{ matrix.os }}
     steps:
-      - id: package
-        env:
+      - env:
           PACKAGE: ${{ inputs.package }}
-        run: echo "package=${PACKAGE:-${GITHUB_HEAD_REF#update/}}" >> "$GITHUB_OUTPUT"
+        run: echo "PACKAGE=${PACKAGE:-${GITHUB_HEAD_REF#update/}}" >> "$GITHUB_ENV"
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: skip
         with:
-          key: package-skip-build-${{ steps.package.outputs.package }}-${{ runner.os }}-${{ runner.arch }}
+          key: &key package-skip-build-${{ env.PACKAGE }}-${{ runner.os }}-${{ runner.arch }}
           path: ~/package-skip-build
       - run: echo "::notice::Early skip build from cache"
         if: ${{ steps.skip.outputs.cache-hit == 'true' }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: ${{ steps.skip.outputs.cache-hit != 'true' }}
+        if: &build ${{ steps.skip.outputs.cache-hit != 'true' }}
         with:
           persist-credentials: false
-      - uses: ./.github/actions/package
-        if: ${{ steps.skip.outputs.cache-hit != 'true' }}
+      - uses: NixOS/nix-installer-action@62c1943b776c509394b550f3f983adc14e9212d6 # v1.0.0
+        if: *build
+      - uses: azuwis/actions/debug@main
+        if: ${{ inputs.debug && steps.skip.outputs.cache-hit != 'true' }}
+      - uses: Mic92/hestia@dfed9ced335d28978ba74e513939a10db1f71025 # v3.1.0
+        if: *build
         with:
-          debug: ${{ inputs.debug }}
-          package: ${{ steps.package.outputs.package }}
+          upstream-cache-filter: true
+      - name: Build
+        if: *build
+        shell: bash
+        run: |
+          package=$PACKAGE
+          meta=$(nix-instantiate --argstr package "$package" --eval --expr '
+          { package }:
+          let
+            pkgs = import ./pkgs { };
+            inherit (pkgs) lib;
+            pkg = lib.attrByPath (lib.splitString "." package) null pkgs;
+          in
+          lib.concatStringsSep " " [
+            (lib.boolToString (lib.meta.availableOn pkgs.stdenv.hostPlatform pkg))
+            (lib.boolToString (pkg ? tests))
+          ]
+          ')
+          meta=${meta#\"}
+          meta=${meta%\"}
+          read -r available has_tests <<<"$meta"
+          if [ "$available" = false ]; then
+            echo "::notice::Skip build, wrong platform"
+            echo "CACHE_NEED_UPDATE=no" >>"$GITHUB_ENV"
+            touch ~/package-skip-build
+            exit
+          fi
+          echo "::group::Build $package"
+          nix-build pkgs --attr "$package"
+          echo "::endgroup::"
+          if [ "$has_tests" = true ]; then
+            echo "::group::Test $package"
+            nix-build pkgs --attr "$package.tests"
+            echo "::endgroup::"
+          fi
+          if [ "$RUNNER_OS" = macOS ]; then
+            echo "::group::Install 'tree'"
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install tree
+            echo "::endgroup::"
+          fi
+          echo "::group::List files of $package"
+          tree -a result*
+          echo "::endgroup::"
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ env.CACHE_NEED_UPDATE == 'no' }}
+        with:
+          key: *key
+          path: ~/package-skip-build
