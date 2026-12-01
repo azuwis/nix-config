@@ -91,7 +91,9 @@ jobs:
           mkdir -p /tmp/report
           nix path-info --closure-size ~/.local/state/nix/profiles/"$HOST" | awk '{print $2}' > /tmp/report/"$HOST"
           echo "${GITHUB_SHA::8}" > /tmp/report/nix-config
-          nixpkgs=$(nix-instantiate --eval --raw --attr nuc.config.system.nixos.version system.nix)
+          nixpkgs=$(nix-instantiate --eval --attr nuc.config.system.nixos.version system.nix)
+          nixpkgs=${nixpkgs#\"}
+          nixpkgs=${nixpkgs%\"}
           echo "$nixpkgs" > /tmp/report/nixpkgs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
