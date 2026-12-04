@@ -7,7 +7,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "chnroutes2";
-  version = "0-unstable-2026-11-05";
+  version = "0-unstable-2026-12-04";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "misakaio";
     repo = "chnroutes2";
-    rev = "7ce59876cb45a8f99c0ad2b29c1e9f945b20b18c";
-    hash = "sha256-MOcY/b2pHiGYvxce4Vfz2MXEdZGJELbsLro1HWma7e0=";
+    rev = "46ec6fb0f2c0401fef95e2074cd9688cbe05e3f0";
+    hash = "sha256-TrZGHmhU80Pv8wNPyJ3vwrhaED+QzHWBGsJcfsqvgXY=";
   };
 
   installPhase = ''
