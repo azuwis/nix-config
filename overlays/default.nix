@@ -97,14 +97,14 @@ in
 
     rift-wm = prev.rift-wm.overrideAttrs (
       finalAttrs: prevAttrs: {
-        version = "0.8.7";
+        version = "0.8.9";
         src = prevAttrs.src.overrideAttrs {
-          hash = "sha256-XHawtqDtlBPj+4kKgwx2IlxWzIeYzI2MZmRyY7kuVM0=";
+          hash = "sha256-28ZezZ9HHHwtBlJ7+rtGJNjLoeR5zTxceRsk1SI1dZA=";
         };
         cargoDeps = final.rustPlatform.fetchCargoVendor {
           inherit (finalAttrs) src;
           name = "${finalAttrs.pname}-${finalAttrs.version}-vendor";
-          hash = "sha256-M3gAHJ8t923mq7FeJGDhTAEeGNwTw1z3m5I/y2kLIrQ=";
+          hash = "sha256-qiXyN4wdSnZspp9dZxdOqtMKRRTZY5TfGygn134JMRI=";
         };
         doCheck = false;
       }
