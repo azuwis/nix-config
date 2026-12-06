@@ -8,7 +8,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "chndomains";
-  version = "0-unstable-2026-09-05";
+  version = "0-unstable-2026-12-06";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -16,8 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "felixonmars";
     repo = "dnsmasq-china-list";
-    rev = "c55bc322c2ebcb0e0d78614ef44951be629862ed";
-    hash = "sha256-UeiZ+xOF0FlH9Ic1xn6Tvkr9BH7Jm5YVQL/s6zxi3FM=";
+    rev = "09ed32e2298f7850db57344dd4138e00a3829f8c";
+    hash = "sha256-1RvE/z96PEDNCIZZW9Ya1O1FPQsWPUPaMViyvUkZ0As=";
   };
 
   nativeBuildInputs = [ gawk ];
