@@ -27,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "maybar";
-  version = "1.11.0-unstable-2026-05-27";
+  version = "1.11.0-unstable-2026-12-06";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -35,8 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromCodeberg {
     owner = "mathstuf";
     repo = "maybar";
-    rev = "793e6ee0cc329d53250ba054c82c74c3f4c239af";
-    hash = "sha256-ZY1hI+9jmMr9UYs1z/BpTt8K01IxlF8BDQq5/T9otSU=";
+    rev = "fa89ffd3cee9d1c2cd3bd062ba0ace218d8ace33";
+    hash = "sha256-N7CyRKM890C2N24iD47ScUJMuGSoumUDBQZoMLS4XAQ=";
   };
 
   outputs = [
