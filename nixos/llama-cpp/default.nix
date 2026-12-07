@@ -58,6 +58,21 @@ let
         cache-type-k = "q8_0";
         cache-type-v = "q8_0";
       };
+      # https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF
+      "qwen4-sc117" = {
+        # download
+        hf-repo = "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q4_K_XL"; # 36.2G (same layout as unsloth)
+        spec-type = "draft-mtp";
+        spec-draft-n-max = "2";
+        # sampling
+        temperature = "1.0";
+        top-p = "0.95";
+        top-k = "20";
+        min-p = "0.00";
+        # engine
+        cpu-moe = true;
+        moe-cache-mib = "4096";
+        moe-cache-cpu-share = "0.8";
         # memory
         ctx-size = "131072";
         cache-type-k = "q8_0";
