@@ -39,7 +39,6 @@ let
       };
       # https://unsloth.ai/docs/models/qwen3.6
       "qwen3.6" = {
-        alias = "qwen3.6";
         # download
         hf-repo = "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL"; # 22.4G
         # sampling
@@ -47,24 +46,18 @@ let
         top-p = "0.95";
         top-k = "20";
         min-p = "0.00";
-        jinja = true; # use embedded chat template
-        reasoning-format = "deepseek"; # parse <think> tags
         # engine
-        flash-attn = "on";
-        n-gpu-layers = "99"; # all layers to GPU
         n-cpu-moe = "33"; # MoE experts on CPU (key for 12GB VRAM)
         # memory
         ctx-size = "262144"; # 256K
         cache-type-k = "q8_0"; # K cache must stay >= q8_0 for Qwen (q4_0 = catastrophic)
         cache-type-v = "q8_0"; # V cache can drop to q4_0 if VRAM tight (~0.3% PPL)
-        no-context-shift = true; # stop at context limit instead of evicting old messages
         reasoning-budget = "16384"; # cap thinking tokens, 54t/s ~5min
         reasoning-budget-message = "... reasoning budget exceeded, answering now.";
         chat-template-kwargs = ''{"preserve_thinking": true}''; # keep reasoning across turns
       };
       # https://huggingface.co/HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive
       "qwen3.6-hau" = {
-        alias = "qwen3.6-hau";
         # download
         hf-repo = "HauhauCS/Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_P"; # 23.4G
         # sampling
@@ -72,24 +65,18 @@ let
         top-p = "0.95";
         top-k = "20";
         min-p = "0.00";
-        jinja = true;
-        reasoning-format = "deepseek";
         # engine
-        flash-attn = "on";
-        n-gpu-layers = "99";
         n-cpu-moe = "34";
         # memory
         ctx-size = "262144";
         cache-type-k = "q8_0";
         cache-type-v = "q8_0";
-        no-context-shift = true;
         reasoning-budget = "16384";
         reasoning-budget-message = "... reasoning budget exceeded, answering now.";
         chat-template-kwargs = ''{"preserve_thinking": true}'';
       };
       # https://huggingface.co/HauhauCS/Qwen3.5-35B-A3B-Uncensored-HauhauCS-Aggressive
       "qwen3.5-hau" = {
-        alias = "qwen3.5-hau";
         # download
         hf-repo = "HauhauCS/Qwen3.5-35B-A3B-Uncensored-HauhauCS-Aggressive:Q4_K_M"; # 21.2G
         # sampling
@@ -98,23 +85,17 @@ let
         top-k = "20";
         min-p = "0.00";
         repeat-penalty = "1.08";
-        jinja = true;
-        reasoning-format = "deepseek";
         # engine
-        flash-attn = "on";
-        n-gpu-layers = "99";
         n-cpu-moe = "32";
         # memory
         ctx-size = "262144"; # 256K
         cache-type-k = "q8_0";
         cache-type-v = "q8_0";
-        no-context-shift = true;
         reasoning-budget = "16384";
         reasoning-budget-message = "... reasoning budget exceeded, answering now.";
       };
       # https://huggingface.co/HauhauCS/GLM-4.7-Flash-Uncensored-HauhauCS-Balanced
       "glm4.7" = {
-        alias = "glm4.7";
         # download
         hf-repo = "HauhauCS/GLM-4.7-Flash-Uncensored-HauhauCS-Balanced:Q4_K_M"; # 18.1G
         # sampling (from HF page, tuned for this HauhauCS build)
@@ -122,25 +103,18 @@ let
         top-p = "0.95";
         min-p = "0.01";
         repeat-penalty = "1.0"; # Z.ai recommends disabling repeat penalty
-        jinja = true;
-        reasoning-format = "deepseek"; # GLM-4.7-Flash uses <think> tags (deepseek-compatible)
         # keep reasoning across turns (GLM template uses clear_thinking, not preserve_thinking)
         chat-template-kwargs = ''{"clear_thinking": false}'';
         # engine
-        flash-attn = "on";
-        n-gpu-layers = "99";
         n-cpu-moe = "31";
         # memory
         ctx-size = "131072";
-        cache-type-k = "q8_0";
-        cache-type-v = "q8_0";
-        no-context-shift = true;
+        cache-type-k = "q8_0"; # MLA (deepseek2 arch) has no separate V cache
         reasoning-budget = "16384";
         reasoning-budget-message = "... reasoning budget exceeded, answering now.";
       };
       # https://huggingface.co/HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP
       "gemma4" = {
-        alias = "gemma4";
         # download
         hf-repo = "HauhauCS/Gemma4-26B-A4B-QAT-Uncensored-HauhauCS-Balanced-MTP:Q4_K_M"; # 16.8G
         spec-type = "draft-mtp"; # MTP head auto-discovered from same repo, ~35% speedup
@@ -150,7 +124,6 @@ let
         top-p = "0.9";
         min-p = "0.05";
         repeat-penalty = "1.1";
-        jinja = true;
         # Google's official chat template fixes the <|channel> wrapper bug
         # that causes "peg-gemma4" parse errors on multi-turn tool calls.
         chat-template-file = builtins.toString (
@@ -162,8 +135,6 @@ let
         );
         chat-template-kwargs = ''{"preserve_thinking": true}'';
         # engine
-        flash-attn = "on";
-        n-gpu-layers = "99";
         n-cpu-moe = "21";
         # memory
         ctx-size = "131072";
