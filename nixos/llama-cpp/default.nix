@@ -37,6 +37,27 @@ let
       "*" = {
         sleep-idle-seconds = "600";
       };
+      # https://unsloth.ai/docs/models/qwen4
+      "qwen4" = {
+        # download
+        hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL"; # 36.2G (24.7G weights + 11.5G engram)
+        spec-type = "draft-mtp";
+        spec-draft-n-max = "2";
+        # sampling (official thinking mode defaults)
+        temperature = "1.0";
+        top-p = "0.95";
+        top-k = "20";
+        min-p = "0.00";
+        # engine (engram >4G auto lazy-loads on CPU via mmap in v1.1.1)
+        cpu-moe = true; # routed experts (21.6G) in RAM
+        # tuned via scripts/moe-cache-tune.py (max 4559 MiB, leave ~460 MiB headroom for desktop/mmproj)
+        moe-cache-mib = "4096";
+        moe-cache-cpu-share = "0.8";
+        # memory
+        ctx-size = "131072"; # 128K
+        cache-type-k = "q8_0";
+        cache-type-v = "q8_0";
+      };
       # https://unsloth.ai/docs/models/qwen3.6
       "qwen3.6" = {
         # download
