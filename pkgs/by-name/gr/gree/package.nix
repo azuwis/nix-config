@@ -18,7 +18,7 @@ buildHomeAssistantComponent rec {
     hash = "sha256-nKegoYbbOHV2llMJhGVtHNqYKJO8rHREsP3CgRfponY=";
   };
 
-  propagatedBuildInputs = with home-assistant.python.pkgs; [ pycryptodome ];
+  propagatedBuildInputs = with home-assistant.python3Packages; [ pycryptodome ];
 
   dontBuild = true;
 
