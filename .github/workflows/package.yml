@@ -53,7 +53,7 @@ jobs:
         if: &build ${{ steps.skip.outputs.cache-hit != 'true' }}
         with:
           persist-credentials: false
-      - uses: NixOS/nix-installer-action@62c1943b776c509394b550f3f983adc14e9212d6 # v1.0.0
+      - uses: azuwis/actions/nix@main
         if: *build
       - uses: azuwis/actions/debug@main
         if: ${{ inputs.debug && steps.skip.outputs.cache-hit != 'true' }}
