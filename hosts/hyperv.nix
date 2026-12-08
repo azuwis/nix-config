@@ -6,7 +6,10 @@
 }:
 
 {
-  imports = [ ./hardware-hyperv.nix ];
+  imports = [
+    ../nixos
+    ./hardware-hyperv.nix
+  ];
 
   # Grub
   boot.loader.systemd-boot.enable = false;
