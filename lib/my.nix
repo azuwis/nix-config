@@ -23,7 +23,10 @@ in
     disabledModules = [ module ];
     imports = [
       (builtins.toFile (builtins.unsafeDiscardStringContext (baseNameOf module)) (
-        builtins.replaceStrings from to (builtins.readFile module)
+        # Discard the context of `to`, otherwise the generated file references
+        # the store paths it mentions (e.g. nixpkgs) and lazy sources get copied
+        # into the store (nix >= 2.35).
+        builtins.replaceStrings from (map builtins.unsafeDiscardStringContext to) (builtins.readFile module)
       ))
     ];
   };
