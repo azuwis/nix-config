@@ -17,6 +17,7 @@
     version = "2024.1211.191744-unstable-2024-12-11";
 
     src = old.src.override {
+      tag = null;
       rev = "1543f584abf33adfa50731b2a84083c70faaa18d";
       hash = "sha256-KdIoaKr0rf144sJVgN/AvMIrKz/pOsI6qZ/v19BG9M8=";
     };
