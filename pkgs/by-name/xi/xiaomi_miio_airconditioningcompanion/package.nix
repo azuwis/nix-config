@@ -18,7 +18,7 @@ buildHomeAssistantComponent rec {
     hash = "sha256-wJYjeQjkUwhvGEZTcXUWKTu5DIIyGI4rP6RU7L4EcoM=";
   };
 
-  propagatedBuildInputs = with home-assistant.python.pkgs; [ python-miio ];
+  propagatedBuildInputs = with home-assistant.python3Packages; [ python-miio ];
 
   dontBuild = true;
 
