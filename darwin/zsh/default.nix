@@ -33,5 +33,9 @@ in
     # but nix-darwin sets `__NIX_DARWIN_SET_ENVIRONMENT_DONE`, without this,
     # tools like `nix shell` are broken
     environment.variables.__NIXOS_SET_ENVIRONMENT_DONE = "1";
+
+    # `/usr/bin/top` is setuid on macOS, ncurses ignores `TERMINFO` and
+    # `TERMINFO_DIRS` there, and its built-in directories lack `xterm-kitty`
+    environment.shellAliases.top = "TERM=xterm-256color /usr/bin/top";
   };
 }
