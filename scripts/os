@@ -84,7 +84,14 @@ shell() {
 }
 
 input() {
-  output=$(nix-instantiate --eval --expr "(import $CONFIG/inputs { }).$1.outPath")
+  # shellcheck disable=SC2016
+  output=$(nix-instantiate --eval --argstr name "$1" --argstr inputs "$CONFIG/inputs" --expr '
+    { name, inputs }:
+    let
+      input = (import inputs { }).${name};
+    in
+    if builtins.isPath input.outPath then input.outPath else "flake:git+${input.url}?ref=${input.ref}&rev=${input.rev}&shallow=1"
+  ')
   output=${output#\"}
   output=${output%\"}
   echo "$output"
