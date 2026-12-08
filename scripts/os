@@ -150,7 +150,8 @@ build() {
     exit
   fi
 
-  if [ -n "$profile" ]; then
+  if [ "$FOROTHER" = true ]; then
+    mkdir -p "${profile%/*}"
     nix-env --profile "$profile" --set "$BUILT"
   fi
 
