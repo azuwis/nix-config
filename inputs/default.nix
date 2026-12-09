@@ -92,6 +92,9 @@ builtins.mapAttrs (
       else
         true;
     fetchGitArgs = {
+      # The default makes libgit2 look up the export-ignore attribute for every
+      # path read, which dominates evaluation time for lazily read inputs.
+      exportIgnore = false;
       shallow = true;
     }
     // removeAttrs input [
