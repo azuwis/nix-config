@@ -28,6 +28,7 @@
   makeWrapper,
   nix,
   nixpkgs,
+  nixpkgs-shim,
   procps,
   python3,
   ripgrep,
@@ -116,6 +117,7 @@ let
     rootPaths = extraClosurePackages ++ [
       cacert
       glibcLocales
+      nixpkgs-shim
       penEnv
       penInit
       penFontsConf
@@ -237,7 +239,7 @@ let
       --setenv LANG "en_US.UTF-8"
       --setenv LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
       --setenv LOGNAME "''${LOGNAME:-$(id -un)}"
-      --setenv NIX_PATH "nixpkgs=flake:nixpkgs"
+      --setenv NIX_PATH "nixpkgs=${nixpkgs-shim}"
       --setenv PATH /usr/bin
       --setenv SHELL /bin/sh
       --setenv SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt"

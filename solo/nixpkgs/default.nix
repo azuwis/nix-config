@@ -7,5 +7,5 @@
 }:
 
 {
-  environment.variables.NIX_PATH = "nixpkgs=flake:nixpkgs";
+  environment.variables.NIX_PATH = "nixpkgs=${pkgs.nixpkgs-shim}";
 }

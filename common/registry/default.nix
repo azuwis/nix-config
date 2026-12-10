@@ -20,7 +20,7 @@ in
   # ${nixpkgs}/nixos/modules/misc/nixpkgs-flake.nix
   # ${nixpkgs}/nixos/modules/config/nix-flakes.nix
   config = lib.mkIf cfg.enable {
-    nix.nixPath = [ "nixpkgs=flake:nixpkgs" ];
+    nix.nixPath = [ "nixpkgs=${pkgs.nixpkgs-shim}" ];
 
     # NOTE: Make sure inputs are not non-store paths, nix.registry uses
     # builtins.toJSON, which will copy non-store paths to nix store
