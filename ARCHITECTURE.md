@@ -50,6 +50,10 @@ Inputs reach modules two ways:
 
 OpenWrt passes inputs via `_module.args` directly, whereas droid and solo evaluate inputs directly in their `compat` modules.
 
+### `<nixpkgs>` resolution
+
+`inputs/` is a bare NIX_PATH entry: `<nixpkgs>` resolves to `inputs/nixpkgs`, whose files import the pinned input lazily through `inputs/default.nix`. This avoids the `flake:nixpkgs` search path hook, which copies the whole nixpkgs tree into the store whenever it is missing there.
+
 ### `runCommandLocal` vs `runCommand`
 
 `runCommandLocal` = `runCommand` + `preferLocalBuild = true` + `allowSubstitutes = false`. Use it for instantaneous derivations (sed, ln, makeWrapper, cp, echo, mkdir, all under ~0.1s): a cached substitute's network round-trip costs more than a local rebuild. Use `runCommand` for real computation (rendering, `nps --refresh`, etc.).
