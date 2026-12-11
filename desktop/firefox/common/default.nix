@@ -12,6 +12,11 @@ in
 {
   config = lib.mkIf cfg.enhance {
     programs.firefox = {
+      # Firefox 162 locks `browser.nova.enabled` to true
+      autoConfig = ''
+        unlockPref("browser.nova.enabled");
+      '';
+
       # Example of how to set default env, but allow exported env var to override
       # env.GDK_BACKEND = "\${GDK_BACKEND:-x11}";
       env.MOZ_USE_XINPUT2 = "1";
