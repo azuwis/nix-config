@@ -19,7 +19,10 @@ in
       enable = true;
       nmbd.enable = false;
       winbindd.enable = false;
-      openFirewall = true;
+      settings.global."smb ports" = "tcp";
+      openFirewall = false;
     };
+
+    networking.firewall.allowedTCPPorts = [ 445 ];
   };
 }
