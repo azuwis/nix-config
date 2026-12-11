@@ -19,5 +19,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-mJq1qNe9KxMcJYpynCb+RAVJZgkp5y3eSG8r20I0sNw=";
 
+  __darwinAllowLocalNetworking = true;
+
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 })
