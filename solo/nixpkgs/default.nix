@@ -7,5 +7,7 @@
 }:
 
 {
-  environment.variables.NIX_PATH = "nixpkgs=${pkgs.nixpkgs-shim}";
+  home.file.".config/nix/inputs".source = ../../inputs;
+
+  environment.variables.NIX_PATH = "$HOME/.config/nix/inputs";
 }
