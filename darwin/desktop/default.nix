@@ -16,7 +16,7 @@ in
 
     programs.rime.enable = true;
     programs.thunderbird.enhance = true;
-    services.rift.enhance = true;
+    services.rift.enable = true;
     services.sketchybar.enhance = true;
 
     # Suppress login message

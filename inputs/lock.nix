@@ -60,13 +60,13 @@
     submodules = false;
   };
   nix-darwin = {
-    lastModified = 1796980182;
-    lastModifiedDate = "20261211090942";
-    narHash = "sha256-8kmslLqGRV8R6zVjUYItj6F+Dhc/E8XpIz6EhyX0pMM=";
-    outPath = "/nix/store/dkycd4rjih32ifdcmz18sbzq3irgqph1-source";
-    rev = "90b8db6cd80ff3e2731288b3a2e228f6ed6775ca";
+    lastModified = 1796864769;
+    lastModifiedDate = "20261210010609";
+    narHash = "sha256-XcOK2DSuA0mAGNEpVyW9cffzc0SqEN7YtWn+FU0zV3A=";
+    outPath = "/nix/store/6hblmfp9a6mrj9jkfl8cqiyk61y2db92-source";
+    rev = "6aeca6d08f214472307be8f701f398307e2d0567";
     revCount = 0;
-    shortRev = "90b8db6";
+    shortRev = "6aeca6d";
     submodules = false;
   };
   nix-homebrew = {
