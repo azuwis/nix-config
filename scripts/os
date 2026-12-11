@@ -83,20 +83,6 @@ shell() {
   fi
 }
 
-input() {
-  # shellcheck disable=SC2016
-  output=$(nix-instantiate --eval --argstr name "$1" --argstr inputs "$CONFIG/inputs" --expr '
-    { name, inputs }:
-    let
-      input = (import inputs { }).${name};
-    in
-    if builtins.isPath input.outPath then input.outPath else "flake:git+${input.url}?ref=${input.ref}&rev=${input.rev}&shallow=1"
-  ')
-  output=${output#\"}
-  output=${output%\"}
-  echo "$output"
-}
-
 build() {
   local args nix profile
 
@@ -331,10 +317,10 @@ rebuild() {
   local cmd
   case "$OS" in
   darwin)
-    cmd=(darwin-rebuild --no-flake -I nixpkgs="$(input nixpkgs)" -I darwin="$(input nix-darwin)" -I darwin-config="$CONFIG/hosts/$HOSTNAME.nix")
+    cmd=(darwin-rebuild --no-flake -I "$CONFIG/inputs" -I darwin-config="$CONFIG/hosts/$HOSTNAME.nix")
     ;;
   droid)
-    cmd=(nix-on-droid -I nixpkgs="$(input nixpkgs)" -I nix-on-droid="$(input nix-on-droid)" --file "$CONFIG/droid")
+    cmd=(nix-on-droid -I "$CONFIG/inputs" --file "$CONFIG/droid")
     ;;
   nixos)
     cmd=(nixos-rebuild --no-flake --no-reexec --sudo --file "$CONFIG/flakes" --attr "nixosConfigurations.\"$HOSTNAME\"")
