@@ -34,7 +34,7 @@
       };
     ponytail =
       let
-        version = "5.3.3";
+        version = "5.4.0";
       in
       {
         inherit version;
@@ -43,7 +43,7 @@
         owner = "DietrichGebert";
         repo = "ponytail";
         tag = "v${version}";
-        hash = "sha256-jnbsQTsgW2P16XsZMduyvLwCAp52C2Rcw+uXfzMh+sg=";
+        hash = "sha256-VcF1FVLpOAfNZJlnyDDu/LIE9yrg3bm10qVWZPLa0Y8=";
         rootDir = "skills";
         postFetch = ''
           find $out -maxdepth 2 -name SKILL.md -exec sed -i '1s/^---$/---\ndisable-model-invocation: true/' {} +
@@ -51,7 +51,7 @@
       };
     superpowers =
       let
-        version = "7.0.2";
+        version = "7.1.0";
       in
       {
         inherit version;
@@ -60,7 +60,7 @@
         owner = "obra";
         repo = "superpowers";
         tag = "v${version}";
-        hash = "sha256-p58kYo7LXPkKO5PZ0+IN9jtvOi2owdCkExKIdI/IE7U=";
+        hash = "sha256-6IBsDPIuUfZZOg3Oiruo3SSoHYLXVZTHFYh5Yi/7FiI=";
         rootDir = "skills";
         postFetch = ''
           find $out -maxdepth 2 -name SKILL.md -exec sed -i '1s/^---$/---\ndisable-model-invocation: true/' {} +
