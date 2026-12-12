@@ -51,7 +51,7 @@
     '';
     superpowers =
       let
-        version = "7.0.2";
+        version = "7.1.0";
       in
       {
         inherit version;
@@ -60,7 +60,7 @@
         owner = "obra";
         repo = "superpowers";
         tag = "v${version}";
-        hash = "sha256-GCS1wV6Sar3qjmPcJHaGswyH3iyoGnuXxNBfQ8dYQf0=";
+        hash = "sha256-Xt/8z2FMvbyGvjkKCBumA6kBuKOsSYSNpCG1tfm3rS4=";
         # Drop the .pi extension from the package manifest so pi does not
         # inject the using-superpowers bootstrap into every request.
         # Mark every skill with disable-model-invocation so only /skill:name
