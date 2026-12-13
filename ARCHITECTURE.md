@@ -52,7 +52,15 @@ OpenWrt passes inputs via `_module.args` directly, whereas droid and solo evalua
 
 ### `<nixpkgs>` resolution
 
-`inputs/` is a bare NIX_PATH entry: `<nixpkgs>` resolves to `inputs/nixpkgs`, whose files import the pinned input lazily through `inputs/default.nix`. This avoids the `flake:nixpkgs` search path hook, which copies the whole nixpkgs tree into the store whenever it is missing there.
+Set NIX_PATH to `inputs/` (`nix.nixPath` in `common/registry`, `NIX_PATH` in `solo/nixpkgs`, `-I` in `scripts/os` for darwin-rebuild and nix-on-droid), so `<nixpkgs>` resolves to `inputs/nixpkgs`, whose files import the pinned input lazily through `inputs/default.nix`.
+
+Avoid `NIX_PATH=nixpkgs=flake:nixpkgs`, which copies the whole nixpkgs tree into the store when `<nixpkgs>` is evaluated.
+
+The entries under `inputs/nixpkgs` exist for these lookups:
+
+- `lib`: third-party shell.nix files
+- `nixos`: nixos-option, nixos-install, nixos-container and bare nixos-rebuild
+- `nixos/lib`, `nixos/modules/module-list.nix`: nix-zsh-completions' _nixos-option
 
 ### `runCommandLocal` vs `runCommand`
 
