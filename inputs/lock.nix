@@ -30,23 +30,23 @@
     submodules = false;
   };
   homebrew-cask = {
-    lastModified = 1796980158;
-    lastModifiedDate = "20261211090918";
-    narHash = "sha256-8DaoRrRVnML0PziJu7V26fgJ288UAJu4+MjSahFMPFk=";
-    outPath = "/nix/store/pzib5sg3lxa1zbdjyy22shf289z704wf-source";
-    rev = "162748dc8c726a75bda15edfbc62e5e09a71cf69";
+    lastModified = 1797226318;
+    lastModifiedDate = "20261214053158";
+    narHash = "sha256-jtZeJsmFgIdW3oG6PjZ/tZKQCeMVTejaQQvTqR/dhAw=";
+    outPath = "/nix/store/lpq1av7r3ymwbk32azjl893xmkndvipb-source";
+    rev = "87b8fc717bc4123ad023ea78af4a61a6db08f079";
     revCount = 0;
-    shortRev = "162748d";
+    shortRev = "87b8fc7";
     submodules = false;
   };
   jovian-nixos = {
-    lastModified = 1796462561;
-    lastModifiedDate = "20261205092241";
-    narHash = "sha256-7CM48KpIoCOfzi3/eutcp96hvusEwA3pM/JiD7sOd88=";
-    outPath = "/nix/store/ndkjfclp0qbxvq2phr0c6irh6i3nkbq7-source";
-    rev = "558ff86ad63378942220ab0bc22b520e31857ee6";
+    lastModified = 1797147384;
+    lastModifiedDate = "20261213073624";
+    narHash = "sha256-SGCdOnbP+OT2OmoBuYzdJ1xe9XX4frwxwva0lqvwJuY=";
+    outPath = "/nix/store/kmj6dmz0gsc3p7hv5833phvaxxlh5f3p-source";
+    rev = "835a406a23c6d9a487359ea4133d74f3f0a5c75e";
     revCount = 0;
-    shortRev = "558ff86";
+    shortRev = "835a406";
     submodules = false;
   };
   my = {
@@ -60,13 +60,13 @@
     submodules = false;
   };
   nix-darwin = {
-    lastModified = 1796864769;
-    lastModifiedDate = "20261210010609";
-    narHash = "sha256-XcOK2DSuA0mAGNEpVyW9cffzc0SqEN7YtWn+FU0zV3A=";
-    outPath = "/nix/store/6hblmfp9a6mrj9jkfl8cqiyk61y2db92-source";
-    rev = "6aeca6d08f214472307be8f701f398307e2d0567";
+    lastModified = 1797128794;
+    lastModifiedDate = "20261213022634";
+    narHash = "sha256-amLPYDVKrfowdE02xQ+YUFSn2QRn4NUXAwZWQIaOyL4=";
+    outPath = "/nix/store/23d8hd4hszijkb83sa50cd6g5p4hnqd4-source";
+    rev = "0f13334274c6c670d300fbe7d1fef7d806e43465";
     revCount = 0;
-    shortRev = "6aeca6d";
+    shortRev = "0f13334";
     submodules = false;
   };
   nix-homebrew = {
@@ -80,13 +80,13 @@
     submodules = false;
   };
   nix-index-database = {
-    lastModified = 1796554698;
-    lastModifiedDate = "20261206105818";
-    narHash = "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=";
-    outPath = "/nix/store/rggds9j5v2mj0scd3vvr7rwdlyr87b92-source";
-    rev = "8b44a868d76dad6f757029e918541b3803a3539d";
+    lastModified = 1797180189;
+    lastModifiedDate = "20261213164309";
+    narHash = "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=";
+    outPath = "/nix/store/grpd2b7d3sk66rchpr7mr3h0v1pj3zkw-source";
+    rev = "994c41041a6b4f1e58d01fe07f69a881553678e7";
     revCount = 0;
-    shortRev = "8b44a86";
+    shortRev = "994c410";
     submodules = false;
   };
   nix-on-droid = {
@@ -110,23 +110,23 @@
     submodules = false;
   };
   nixos-wsl = {
-    lastModified = 1796862962;
-    lastModifiedDate = "20261210003602";
-    narHash = "sha256-n9qu+l9Jg17z411vKhA66TielQtQVNqksrh4iAwoUYg=";
-    outPath = "/nix/store/36l3k3dg5z1c2q8y38xlnqid3bndq8rh-source";
-    rev = "c3d52288eab6bdadab14f658c426727278e8176d";
+    lastModified = 1797096694;
+    lastModifiedDate = "20261212173134";
+    narHash = "sha256-v1KzB3kZJOVwoT+qkSR74HQUAibiY2IwQQ2b5mkOLv0=";
+    outPath = "/nix/store/jmhn8z19a94jsbksxn79sm9blbphm8mi-source";
+    rev = "6a2ea98aec4075b2f2c255c75727f77fee7783ff";
     revCount = 0;
-    shortRev = "c3d5228";
+    shortRev = "6a2ea98";
     submodules = false;
   };
   nixpkgs = {
-    lastModified = 1796840808;
-    lastModifiedDate = "20261209182648";
-    narHash = "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=";
-    outPath = "/nix/store/agx186f1zsr1bwdq57bf1mcz1x4nr7x7-source";
-    rev = "a349d4b3ce421fa2a68b233bf13609665ebf0884";
+    lastModified = 1797189117;
+    lastModifiedDate = "20261213191157";
+    narHash = "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=";
+    outPath = "/nix/store/vgmdc5mrvn9byp027m0pyj4rixgciw5r-source";
+    rev = "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94";
     revCount = 0;
-    shortRev = "a349d4b";
+    shortRev = "39b5f66";
     submodules = false;
   };
 }
