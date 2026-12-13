@@ -22,7 +22,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness";
-  version = "0.2.2-rc.5";
+  version = "0.3.0-rc.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "deepseek-ai";
     repo = "deepseek-harness";
     tag = "dsh-v${finalAttrs.version}";
-    hash = "sha256-vz87D77e534GfWi15F2Ekg8ZEh5dMP0BDT33aqbs7Z0=";
+    hash = "sha256-nVdXuz0VXdkYv7+ck3QWQeI7/OVBrEiV/aztjvHi0M8=";
     postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
   };
 
@@ -199,7 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    hash = "sha256-4ChvCi+vVPV4BrHp3rZqNKmONvht27YKXDPyedoFvFU=";
+    hash = "sha256-axq8igncgGuyBnnjjqHwwHep5erIREJzW8VN26XDDSM=";
     fetcherVersion = 4;
     # Fetch only the platforms in meta.platforms. pnpm applies these flags only
     # while `--force` is off, see prePnpmInstall.
