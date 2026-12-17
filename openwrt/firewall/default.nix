@@ -21,6 +21,7 @@ in
       firewall."@defaults[0]".flow_offloading = "1";
       firewall."@zone[name=wan]".forward = "DROP";
       firewall."@zone[name=wan]".input = "DROP";
+      firewall."@rule[name=Allow-Ping]".enabled = "0";
     };
   };
 }
