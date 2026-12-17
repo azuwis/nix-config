@@ -29,8 +29,8 @@ in
       recommendedTlsSettings = true;
       virtualHosts.default = {
         default = true;
-        onlySSL = true;
-        useACMEHost = "default";
+        rejectSSL = true;
+        locations."/".return = "444";
       };
     };
 
