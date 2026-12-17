@@ -15,11 +15,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    files.file."etc/firewall.wanlimit.sh".source = ./firewall.wanlimit.sh;
+    files.file = {
+      "etc/firewall/wanlimit.sh".source = ./wanlimit.sh;
+      "usr/libexec/firewall/wanlimit.uc".source = ./wanlimit.uc;
+    };
     sops.uciKeys = [ ''^wanlimit\.'' ];
     uci.firewall.wanlimit = {
       ".type" = "include";
-      path = "/etc/firewall.wanlimit.sh";
+      path = "/etc/firewall/wanlimit.sh";
     };
   };
 }
