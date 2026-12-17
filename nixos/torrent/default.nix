@@ -120,6 +120,10 @@ in
       serverName = "q.${domain}";
       onlySSL = true;
       useACMEHost = "default";
+      extraConfig = ''
+        ssl_client_certificate ${config.my.ca};
+        ssl_verify_client on;
+      '';
       locations."/" = {
         proxyPass = "http://127.0.0.1:${toString cfg.webuiPort}";
         extraConfig = ''
@@ -132,6 +136,10 @@ in
       serverName = "v.${domain}";
       onlySSL = true;
       useACMEHost = "default";
+      extraConfig = ''
+        ssl_client_certificate ${config.my.ca};
+        ssl_verify_client on;
+      '';
       root = "${pkgs.vuetorrent}/share/vuetorrent/public";
       locations."/api" = {
         proxyPass = "http://127.0.0.1:${toString cfg.webuiPort}";
