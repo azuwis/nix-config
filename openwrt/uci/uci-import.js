@@ -20,6 +20,8 @@ for (let conf, sections in data) {
 
   for (let sect, opts in sections) {
     let sec_type = opts[".type"];
+    let sel = match(sect, /^@([^[]+)\[(.*)\]$/);
+    let eq = sel ? index(sel[2], "=") : -1;
 
     if (match(sect, /^@(.+)\[(-?\d+)\]$/)) {
       let section = uci.get_all(conf, sect);
@@ -28,6 +30,23 @@ for (let conf, sections in data) {
       if (sec_type == "-" && !section[".anonymous"])
         continue;
       push(entries, { sect: section[".name"], opts });
+    }
+    else if (sel && eq > 0) {
+      let opt = substr(sel[2], 0, eq);
+      let want = substr(sel[2], eq + 1);
+
+      if (sec_type && sec_type != "-") {
+        warn(`Section selector '${sect}' cannot create sections\n`);
+        continue;
+      }
+
+      uci.foreach(conf, sel[1], (s) => {
+        let cur = s[opt];
+        let hit = type(cur) == "array" ? (want in cur) : (cur == want);
+
+        if (hit && (sec_type != "-" || s[".anonymous"]))
+          push(entries, { sect: s[".name"], opts });
+      });
     }
     else {
       push(entries, { sect, opts });
