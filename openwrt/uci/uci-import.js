@@ -16,18 +16,32 @@ for (let conf, sections in data) {
   if (!fs.stat(conf_path))
     fs.writefile(conf_path, "");
 
+  let entries = [];
+
   for (let sect, opts in sections) {
+    let sec_type = opts[".type"];
+
+    if (match(sect, /^@(.+)\[(\d+)\]$/)) {
+      let section = uci.get_all(conf, sect);
+      if (!section)
+        continue;
+      if (sec_type == "-" && !section[".anonymous"])
+        continue;
+      push(entries, { sect: section[".name"], opts });
+    }
+    else {
+      push(entries, { sect, opts });
+    }
+  }
+
+  for (let entry in entries) {
+    let sect = entry.sect;
+    let opts = entry.opts;
     let sec_type = opts[".type"];
 
     if (sec_type) {
       // ".type": "-" deletes the section
       if (sec_type == "-") {
-        // For @type[N] references, only delete anonymous sections
-        if (match(sect, /^@(.+)\[(\d+)\]$/)) {
-          let section = uci.get_all(conf, sect);
-          if (section && !section[".anonymous"])
-            continue;
-        }
         uci.delete(conf, sect);
         continue;
       }
