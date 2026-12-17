@@ -20,7 +20,7 @@
   wireguard.enable = true;
   wireguard.cron = true;
   uci.dhcp."@dnsmasq[0]".localservice = "0"; # Response on wg0
-  uci.firewall."@zone[0]"."network+" = [ "wg0" ];
+  uci.firewall."@zone[name=lan]"."network+" = [ "wg0" ];
 
   files.file."etc/hotplug.d/iface/99-wan-check".text = ''
     if [ "$ACTION" = ifup ] && [ "$INTERFACE" = wan ]; then

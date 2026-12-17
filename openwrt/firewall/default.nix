@@ -19,8 +19,8 @@ in
     uci = {
       # For >800Mb/s NAT
       firewall."@defaults[0]".flow_offloading = "1";
-      firewall."@zone[1]".forward = "DROP";
-      firewall."@zone[1]".input = "DROP";
+      firewall."@zone[name=wan]".forward = "DROP";
+      firewall."@zone[name=wan]".input = "DROP";
     };
   };
 }
