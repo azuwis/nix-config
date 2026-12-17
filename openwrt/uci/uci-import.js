@@ -21,7 +21,7 @@ for (let conf, sections in data) {
   for (let sect, opts in sections) {
     let sec_type = opts[".type"];
 
-    if (match(sect, /^@(.+)\[(\d+)\]$/)) {
+    if (match(sect, /^@(.+)\[(-?\d+)\]$/)) {
       let section = uci.get_all(conf, sect);
       if (!section)
         continue;
