@@ -11,10 +11,11 @@
   builder.hostname = "xr500";
   builder.profile = "netgear_xr500";
 
+  chnroute.enable = true;
   ddns.enable = true;
   etherwake.enable = true;
   hass.enable = true;
-  wanlimit.enable = true;
+  portknock.enable = true;
 
   wireguard.enable = true;
   uci.firewall."@zone[name=lan]"."network+" = [ "wg1" ];
