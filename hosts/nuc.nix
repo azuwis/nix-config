@@ -75,4 +75,21 @@
   '';
 
   environment.systemPackages = with pkgs; [ moonlight-qt ];
+
+  services.nginx.virtualHosts.d = {
+    serverName = "d.${config.my.domain}";
+    onlySSL = true;
+    useACMEHost = "default";
+    extraConfig = ''
+      ssl_client_certificate ${config.my.ca};
+      ssl_verify_client on;
+    '';
+    locations."/" = {
+      proxyPass = "http://${config.my.builder}:8082";
+      proxyWebsockets = true;
+      extraConfig = ''
+        proxy_set_header Origin "https://$host";
+      '';
+    };
+  };
 }
