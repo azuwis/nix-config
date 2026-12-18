@@ -16,6 +16,9 @@
   # Bluetooth adapter: 0bda:a725 Realtek Semiconductor Corp. Bluetooth Radio
   # boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  # The NUC does not power-cycle the RTL8761B/BU dongle on warm reboot.
+  programs.bluetooth.realtekFix = true;
+
   powerManagement.cpuFreqGovernor = "schedutil";
   fileSystems."/".options = [ "compress-force=zstd" ];
   fileSystems."/srv".options = [ "compress=zstd" ];
