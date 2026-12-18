@@ -22,7 +22,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness";
-  version = "0.3.0-rc.1";
+  version = "0.3.0-rc.4";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "deepseek-ai";
     repo = "deepseek-harness";
     tag = "dsh-v${finalAttrs.version}";
-    hash = "sha256-nVdXuz0VXdkYv7+ck3QWQeI7/OVBrEiV/aztjvHi0M8=";
+    hash = "sha256-VsRapjBWGZIIq1wWl8Bj9fZDDXc7stTGansUEJGQFjk=";
     postCheckout = "git -C $out rev-parse HEAD > $out/.gitrev";
   };
 
