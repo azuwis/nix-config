@@ -18,12 +18,6 @@ in
   config = mkIf cfg.enable {
     hardware.bluetooth.enable = true;
 
-    # Realtek btusb chips (RTL8761B etc.) fail to reinitialize firmware
-    # after warm reboot if runtime suspend kicks in.  Launchpad #1968604.
-    boot.extraModprobeConfig = ''
-      options btusb enable_autosuspend=n
-    '';
-
     # Drop firmware on shutdown to work around RTL8761B/BU 0xfc61 timeout.
     # btrtl's drop_fw opcode is hci_opcode_pack(0x3f, 0x66):
     # https://github.com/torvalds/linux/commit/1996d9cad6ad
