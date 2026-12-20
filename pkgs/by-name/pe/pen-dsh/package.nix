@@ -14,7 +14,7 @@
   dshSkills ? {
     humanizer =
       let
-        version = "5.0.0";
+        version = "5.0.2";
       in
       {
         inherit version;
@@ -23,7 +23,7 @@
         owner = "blader";
         repo = "humanizer";
         tag = "v${version}";
-        hash = "sha256-ClmKcfLJds5Uq35OOGIapNofof4dJwVYcBZYImyRUKg=";
+        hash = "sha256-4mezW6Xvl0gaEJ0Wt0Z05/uHIJLrM6XPyZnnvlezP/g=";
         nonConeMode = true;
         sparseCheckout = [ "/SKILL.md" ];
         postFetch = ''
