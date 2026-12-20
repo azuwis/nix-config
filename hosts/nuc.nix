@@ -90,8 +90,10 @@
     locations."/" = {
       proxyPass = "http://${config.my.builder}:8082";
       proxyWebsockets = true;
+      recommendedProxySettings = false;
       extraConfig = ''
-        proxy_set_header Origin "https://$host";
+        proxy_set_header Host 127.0.0.1;
+        proxy_set_header Origin "http://127.0.0.1";
       '';
     };
   };
