@@ -157,8 +157,8 @@ let
   people = id: top: {
     type = "image";
     entity = "device_tracker.${id}";
-    image = "/local/generated/${id}.png";
-    state_image.not_home = "/local/generated/${id}_away.png";
+    image = "/local/generated/${id}_away.png";
+    state_image.home = "/local/generated/${id}.png";
     style = {
       left = "4%";
       top = "${top}%";
