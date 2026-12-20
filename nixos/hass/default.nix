@@ -28,7 +28,6 @@ in
     services.hass = {
       # aligenie = true;
       braviatv = true;
-      device_tracker = true;
       # gree = true;
       gree2 = true;
       mini-media-player = true;
@@ -36,6 +35,7 @@ in
       # python_script = true;
       simple-thermostat = true;
       smartir = true;
+      ubus = true;
       # weather = true;
       xiaomi_gateway3 = true;
       xiaomi_miot = true;

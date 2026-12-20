@@ -11,21 +11,11 @@ let
 in
 {
   options.services.hass = {
-    device_tracker = mkEnableOption "device_tracker";
+    ubus = mkEnableOption "ubus";
   };
 
-  config = mkIf (cfg.enable && cfg.device_tracker) {
-    services.home-assistant.config.device_tracker = [
-      {
-        platform = "ubus";
-        host = "xr500.lan";
-        username = "hass";
-        password = "!secret ubus_password";
-        dhcp_software = "none";
-        consider_home = 60;
-        new_device_defaults.track_new_devices = false;
-      }
-    ];
+  config = mkIf (cfg.enable && cfg.ubus) {
+    services.home-assistant.extraComponents = [ "ubus" ];
 
     services.hass.automations = ''
       - alias: Scene primary bedroom movie on
