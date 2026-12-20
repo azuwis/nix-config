@@ -64,7 +64,10 @@ in
         }
       ];
       xiaomi_miot.device_customizes = {
-        "deye.derh.z20".ignore_offline = true;
+        "deye.derh.z20" = {
+          ignore_offline = true;
+          miot_local = true;
+        };
         "leshow.humidifier.jsq1".ignore_offline = true;
       };
       logger.logs."custom_components.xiaomi_miot" = "critical";
