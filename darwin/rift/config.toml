@@ -51,7 +51,7 @@ app_rules = [
   # POPO reports AXDialog for every window, and Rift only manages
   # AXStandardWindow, so the main window needs `manage = true`.
   { app_id = "com.netease.game.popo", title_regex = "^网易POPO$", workspace = 4, floating = true, manage = true,
-    position = { x = 0.0, y = 1.0 }, size = { w = 1440, h = 876 }
+    position = { x = 0.0, y = 1.0 }, size = { w = "100%", h = 876 }
   },
   # Leave other windows unmanaged, or the floating layout resizes and centers them.
   { app_id = "com.netease.game.popo", manage = false },
