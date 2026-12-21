@@ -11,6 +11,14 @@ let
   inherit (lib) mkDefault mkEnableOption mkIf;
   cfg = config.services.hass;
 in
+
+# https://www.home-assistant.io/integrations/http/
+# HTTP server settings are configured in the UI, YAML is ignored since Home Assistant 2026.8
+# Fresh deployment: set these under Settings > System > Network > HTTP server
+#   Listen addresses = 127.0.0.1
+#   Trust X-Forwarded-For = on
+#   Trusted proxies = 127.0.0.1/32
+# The nginx reverse proxy below depends on these values.
 {
   imports = getModules [ ./. ];
 
@@ -87,11 +95,6 @@ in
       };
       frontend = { };
       config = { };
-      http = {
-        server_host = "127.0.0.1";
-        use_x_forwarded_for = true;
-        trusted_proxies = [ "127.0.0.1" ];
-      };
       history = { };
       logbook = { };
       sun = { };
