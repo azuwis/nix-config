@@ -9,6 +9,11 @@ let
   inherit (lib) mkEnableOption mkIf;
   cfg = config.services.hass;
 in
+
+# Broadlink is configured in the UI
+# https://www.home-assistant.io/integrations/broadlink/
+# Fresh deployment: add Broadlink under Settings > Devices & services > Add Integration
+# and name the remote entity broadlink1 so controller_data points to remote.broadlink1
 {
   options.services.hass = {
     smartir = mkEnableOption "smartir";
