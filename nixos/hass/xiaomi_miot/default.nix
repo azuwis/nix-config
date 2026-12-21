@@ -73,6 +73,10 @@ in
       logger.logs."custom_components.xiaomi_miot" = "critical";
     };
 
+    # Workday integration is configured in the UI
+    # https://www.home-assistant.io/integrations/workday/#setup
+    # Fresh deployment: add Workday under Settings > Devices & services > Add Integration
+    # keep the binary sensor entity id as binary_sensor.workday_sensor
     services.hass.automations = ''
       - alias: Climate set fan speed when on
         triggers:
