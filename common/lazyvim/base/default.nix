@@ -127,6 +127,10 @@ in
     };
 
   config = lib.mkIf cfg.enable {
+    environment.shellAliases = {
+      vi = "nvim";
+      vim = "nvim";
+    };
     environment.systemPackages = [ cfg.finalPackage ];
     environment.variables.EDITOR = "nvim";
 
@@ -183,8 +187,6 @@ in
         in
         (pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
           plugins = [ pkgs.vimPlugins.lazy-nvim ];
-          viAlias = true;
-          vimAlias = true;
           withRuby = false;
           luaRcContent = ''
             vim.g.lazyvim_check_order = false
