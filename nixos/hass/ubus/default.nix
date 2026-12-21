@@ -9,6 +9,15 @@ let
   inherit (lib) mkEnableOption mkIf;
   cfg = config.services.hass;
 in
+
+# OpenWrt (ubus) settings are configured in the UI
+# https://www.home-assistant.io/integrations/ubus/
+# Fresh deployment: add OpenWrt (ubus) under Settings > Devices & services > Add Integration
+#   Host = xr500.lan
+#   Username = hass
+#   DHCP software = none
+# Device tracker entities are disabled by default, enable them under the integration
+# Find the az, tf and epson_projector clients, then rename each to device_tracker.<name>
 {
   options.services.hass = {
     ubus = mkEnableOption "ubus";
