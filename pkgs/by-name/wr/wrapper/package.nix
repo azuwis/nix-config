@@ -9,12 +9,14 @@
   package,
   env ? { },
   flags ? [ ],
+  passthru ? { },
   wrapper ? makeWrapper,
   wrapperArgs ? [ ],
-}:
+}@args:
 
 let
   hasMan = builtins.hasAttr "man" package;
+  pos = builtins.unsafeGetAttrPos "package" args;
   makeWrapperArgs =
     lib.flatten (
       lib.mapAttrsToList (name: value: [
@@ -33,25 +35,35 @@ let
 in
 
 runCommandLocal package.name
-  {
-    inherit (package) pname version;
+  (
+    {
+      # Do not `inherit (package) passthru`. Attributes such as updateScript
+      # and withPlugins describe the unwrapped package, not this wrapper.
+      inherit passthru;
 
-    outputs = [
-      "out"
-    ]
-    ++ (lib.optional hasMan "man");
+      pname = lib.getName package;
+      version = lib.getVersion package;
 
-    nativeBuildInputs = [
-      wrapper
-    ];
-
-    meta = (package.meta or { }) // {
-      outputsToInstall = [
+      outputs = [
         "out"
       ]
       ++ (lib.optional hasMan "man");
-    };
-  }
+
+      nativeBuildInputs = [
+        wrapper
+      ];
+
+      meta = (package.meta or { }) // {
+        outputsToInstall = [
+          "out"
+        ]
+        ++ (lib.optional hasMan "man");
+      };
+    }
+    // lib.optionalAttrs (pos != null) {
+      inherit pos;
+    }
+  )
   (
     ''
       mkdir -p "$out"
