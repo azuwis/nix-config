@@ -25,7 +25,6 @@
   jujutsu,
   less,
   makeFontsConf,
-  makeWrapper,
   nix,
   nixpkgs,
   procps,
@@ -48,11 +47,9 @@
 {
   agentPackage,
   name,
-  agentWrapperArgs ? [ ],
   allowWrite ? [ ],
   extraBwrapArgs ? [ ],
   extraClosurePackages ? [ ],
-  extraPassthru ? { },
   extraPenPackages ? [ ],
   inputsDir ? ../../../../inputs,
   penPackages ? [
@@ -92,21 +89,6 @@
 }:
 
 let
-  wrappedAgentPackage =
-    if agentWrapperArgs == [ ] then
-      agentPackage
-    else
-      runCommandLocal agentPackage.name
-        {
-          inherit (agentPackage) meta;
-          nativeBuildInputs = [ makeWrapper ];
-        }
-        ''
-          exe="${lib.getExe agentPackage}"
-          makeWrapper "$exe" "$out/bin/$(basename "$exe")" \
-            ${lib.escapeShellArgs agentWrapperArgs}
-        '';
-
   penFontsConf = makeFontsConf {
     fontDirectories = [ ];
     impureFontDirectories = [ "/usr/share/fonts" ];
@@ -126,7 +108,7 @@ let
 
   penEnv = buildEnv {
     name = "pen-env";
-    paths = penPackages ++ extraPenPackages ++ [ wrappedAgentPackage ];
+    paths = penPackages ++ extraPenPackages ++ [ agentPackage ];
     pathsToLink = [
       "/bin"
       "/share/fonts"
@@ -416,8 +398,7 @@ writeShellApplication {
           bwrap "''${bwrap_args[@]}" -- ${lib.getExe penInit} ${lib.getExe bash} --norc "$@"
         '';
       };
-    }
-    // extraPassthru;
+    };
     meta.platforms = lib.platforms.linux;
   };
 
@@ -439,6 +420,6 @@ writeShellApplication {
     done
 
     bwrap "''${bwrap_args[@]}" "''${bwrap_extra_args[@]}" -- \
-      ${lib.getExe penInit} ${lib.getExe wrappedAgentPackage} "''${agent_args[@]}"
+      ${lib.getExe penInit} ${lib.getExe agentPackage} "''${agent_args[@]}"
   '';
 }
