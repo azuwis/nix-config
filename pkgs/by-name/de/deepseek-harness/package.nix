@@ -49,6 +49,15 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "    { \"path\": \"./packages/subagent/subagent-codex\" }," "" \
       --replace-fail "    { \"path\": \"./packages/experimental/subagent-oar\" }," ""
 
+    # apps/cli/package.json still declares its dependencies with `workspace:`
+    # ranges, so the resolver would treat this tree as a source checkout and
+    # look for the removed subagent packages. Use the registry target for the
+    # two optional subagent bundles instead.
+    substituteInPlace packages/boot/plugin-manager/src/official-install-target.ts \
+      --replace-fail \
+        "  if (!source) return" \
+        "  if (!source || ['@deepseek-ai/dsh-subagent-codex', '@deepseek-ai/dsh-subagent-claude-code'].includes(name)) return"
+
     substituteInPlace packages/terminal/terminal-bash/src/config.ts \
       --replace-fail \
         "export const DEFAULT_BASH_SHELL = '/bin/bash'" \
