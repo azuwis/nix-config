@@ -9,7 +9,6 @@ let
   home = config.vm.home;
   runtimeDir = "/run/vm";
   user = config.vm.user;
-  workShareDir = "${home}/.vm-shares";
 in
 
 {
@@ -80,10 +79,6 @@ in
       type = lib.types.str;
       description = "Guest username.";
     };
-
-    workShare.enable = lib.mkEnableOption "the project work share" // {
-      default = true;
-    };
   };
 
   config = {
@@ -142,20 +137,11 @@ in
 
     system.stateVersion = lib.trivial.release;
 
-    # NixOS requires static sharedDirectory targets. Bind the project share at
-    # the original host path so paths recorded by tools match. Mark every
-    # mountpoint directory so an existing guest directory is never hidden.
-    systemd.services = lib.mkIf config.vm.workShare.enable {
-      sshd = {
-        after = [ "vm-shares.service" ];
-        requires = [ "vm-shares.service" ];
-      };
-
-      "sshd-vsock@" = {
-        after = [ "vm-shares.service" ];
-        requires = [ "vm-shares.service" ];
-      };
-
+    # Shared directories are mounted at their original host paths. The
+    # launcher writes a VM_SHARES environment file to the runtime share, and
+    # this service mounts the listed paths. Only mount targets the service
+    # created itself, so existing guest directories are never hidden.
+    systemd.services = {
       vm-shares = {
         after = [ "local-fs.target" ];
         path = [ pkgs.util-linux ];
@@ -163,19 +149,28 @@ in
         script = ''
           set -eu
 
+          if [ -z "''${VM_SHARES:-}" ]; then
+            exit 0
+          fi
+
           marker=.vm-shares-mount
-
-          if [ ! -e "$VM_PWD" ]; then
-            mkdir -p "$VM_PWD"
-            touch "$VM_PWD/$marker"
-          fi
-
-          if [ -e "$VM_PWD/$marker" ]; then
-            mount --bind "${workShareDir}" "$VM_PWD"
-          fi
+          IFS=: read -r -a targets <<< "$VM_SHARES"
+          tag=0
+          for target in "''${targets[@]}"; do
+            if [ ! -e "$target" ]; then
+              mkdir -p "$target"
+              touch "$target/$marker"
+            fi
+            if [ -e "$target/$marker" ]; then
+              mount -t virtiofs "$tag" "$target" || echo "vm-shares: failed to mount $tag at $target" >&2
+            else
+              echo "vm-shares: $target exists without $marker, not mounting" >&2
+            fi
+            tag=$((tag + 1))
+          done
         '';
         serviceConfig = {
-          EnvironmentFile = "${runtimeDir}/env";
+          EnvironmentFile = "${runtimeDir}/shares";
           RemainAfterExit = true;
           Type = "oneshot";
         };
@@ -199,20 +194,10 @@ in
       cores = lib.mkDefault 4;
       diskSize = lib.mkDefault (20 * 1024);
       memorySize = lib.mkDefault 4096;
-      sharedDirectories = lib.mkMerge [
-        {
-          runtime = {
-            source = ''"$VM_RUN_DIR"'';
-            target = runtimeDir;
-          };
-        }
-        (lib.mkIf config.vm.workShare.enable {
-          work = {
-            source = ''"$PWD"'';
-            target = workShareDir;
-          };
-        })
-      ];
+      sharedDirectories.runtime = {
+        source = ''"$VM_RUN_DIR"'';
+        target = runtimeDir;
+      };
       # Keep the writable store on disk so installed packages survive restarts.
       writableStoreUseTmpfs = lib.mkDefault false;
     };

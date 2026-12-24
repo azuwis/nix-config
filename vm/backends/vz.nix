@@ -7,6 +7,28 @@
   ...
 }:
 
+let
+  # The VZ module builds its share list at Nix evaluation time. Wrap vzvm so
+  # the vm-* launchers can append shares chosen at run time.
+  vzvm = hostPkgs.writeShellApplication {
+    name = "vzvm";
+    text = ''
+      config="$1"
+
+      if [ -n "''${VM_SHARES:-}" ]; then
+        merged="$config.share"
+        ${lib.getExe hostPkgs.jq} --arg shares "$VM_SHARES" '
+          .shares = ((.shares // []) +
+            ($shares | split(":") | to_entries | map({tag: (.key | tostring), path: .value})))
+        ' "$config" > "$merged"
+        config="$merged"
+      fi
+
+      exec ${lib.getExe hostPkgs.vzvm} "$config"
+    '';
+  };
+in
+
 {
   imports = [
     (modulesPath + "/virtualisation/vz-vm.nix")
@@ -34,6 +56,7 @@
       console = "log";
       # Relative to VZVM_STATE_DIR, so installed packages persist.
       diskImage = "disk.img";
+      package = vzvm;
       forwardPorts = [
         {
           guest.port = 22;

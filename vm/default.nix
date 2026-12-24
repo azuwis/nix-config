@@ -49,24 +49,51 @@ let
     let
       nixos = mkNixos backend program;
       runner = nixos.config.system.build.vm;
+      appName = "vm-${name}";
     in
     pkgs.writeShellApplication {
-      name = "vm-${name}";
+      name = appName;
+      # `realpath -s` cleans dot segments without resolving the host's symlinks.
+      runtimeInputs = [ pkgs.coreutils ];
       text = ''
-        stateDir="''${XDG_CACHE_HOME:-$HOME/.cache}/vm/vm-${name}"
+        if [ "''${1:-}" = "-h" ] || [ "''${1:-}" = "--help" ]; then
+          printf 'Usage: %s [DIRECTORY...]\n' "${appName}"
+          exit 0
+        fi
+
+        stateDir="''${XDG_CACHE_HOME:-$HOME/.cache}/vm/${appName}"
         runDir="$stateDir/run"
+        shareFile="$runDir/shares"
 
         mkdir -p "$stateDir" "$runDir"
         chmod 700 "$stateDir"
 
-        printf 'VM_PWD=%s\n' "$PWD" > "$runDir/env"
+        shares=""
+        for path in "$@"; do
+          if [ ! -d "$path" ]; then
+            printf '%s: not a directory: %s\n' "${appName}" "$path" >&2
+            exit 1
+          fi
+
+          path=$(realpath -s -- "$path")
+          case "$path" in
+            *[[:cntrl:]]* | *\\* | *:* | *[[:space:]])
+              printf '%s: unsupported character in path: %s\n' "${appName}" "$path" >&2
+              exit 1
+              ;;
+          esac
+          shares="''${shares:+$shares:}$path"
+        done
+
+        export VM_SHARES="$shares"
+        printf 'VM_SHARES=%s\n' "$VM_SHARES" > "$shareFile"
 
         export VM_RUN_DIR="$runDir"
         ${nixos.config.vm.preStart}
         exec ${lib.getExe runner}
       '';
       meta = {
-        mainProgram = "vm-${name}";
+        mainProgram = appName;
         platforms = [ hostSystem ];
       };
     };
