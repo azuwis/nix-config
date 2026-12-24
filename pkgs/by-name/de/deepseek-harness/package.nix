@@ -203,7 +203,15 @@ stdenv.mkDerivation (finalAttrs: {
   # The shipped tree runs no Python, so a surviving reference fails the build.
   disallowedReferences = [ python3 ];
 
-  pnpmBuildScript = "build:official";
+  # The aggregate checks run extra TypeScript compilers that can exhaust small
+  # builders and nearly double single-core gate time. An artifacts-only build
+  # still type-checks package code and produces the same compiled output.
+  pnpmBuildScript = "build:artifacts";
+  pnpmBuildFlags = [
+    "--profile"
+    "official"
+    "--stage-dsh-docs"
+  ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
