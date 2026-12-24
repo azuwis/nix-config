@@ -19,4 +19,7 @@
 
   # For `apps/darwin-vm-pn532.nix`
   # nix.linux-builder.enable = true;
+
+  # For `vm/`
+  nix.linux-builder.enhance = true;
 }
