@@ -69,6 +69,9 @@ in
       enable = true;
       package = lib.mkDefault pkgs.darwin.linux-builder-vz;
       config = { config, ... }: {
+        virtualisation.cores = lib.mkDefault 2;
+        # Memory-heavy builds need headroom above the default 3 GiB.
+        virtualisation.darwin-builder.memorySize = lib.mkDefault (4 * 1024);
         virtualisation.vz.package = mkVzvm config.virtualisation.vz.diskImage;
       };
     };
