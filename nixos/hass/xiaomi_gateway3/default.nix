@@ -82,6 +82,17 @@ in
         actions:
           - action: shell_command.mijia_hub_init
 
+      - alias: XiaomiGateway reload when offline
+        triggers:
+          - trigger: state
+            entity_id: binary_sensor.54ef44432531_gateway
+            to: "off"
+            for: "00:05:00"
+        actions:
+          - action: homeassistant.reload_config_entry
+            data:
+              entry_id: "{{ config_entry_id(trigger.entity_id) }}"
+
       - alias: Button A single click
         triggers:
           - trigger: state
