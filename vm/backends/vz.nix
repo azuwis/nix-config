@@ -39,9 +39,36 @@
           guest.port = 22;
           host.port = config.vm.ssh.hostPort;
         }
-      ];
+      ]
+      ++ config.vm.forwardPorts;
     };
   };
+
+  # Forwarded ports arrive over vsock, so bridge each guest vsock listener
+  # to the loopback TCP service the guest program listens on.
+  systemd.sockets = lib.listToAttrs (
+    map (
+      port:
+      lib.nameValuePair "vm-port-${toString port.guest.port}" {
+        listenStreams = [ "vsock::${toString port.guest.port}" ];
+        wantedBy = [ "sockets.target" ];
+      }
+    ) config.vm.forwardPorts
+  );
+
+  systemd.services = lib.listToAttrs (
+    map (
+      port:
+      let
+        name = "vm-port-${toString port.guest.port}";
+      in
+      lib.nameValuePair name {
+        requires = [ "${name}.socket" ];
+        after = [ "${name}.socket" ];
+        serviceConfig.ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd 127.0.0.1:${toString port.guest.port}";
+      }
+    ) config.vm.forwardPorts
+  );
 
   vm = {
     # The default macOS user UID.

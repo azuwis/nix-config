@@ -20,6 +20,30 @@ in
       description = "SSH public keys authorized for the guest user.";
     };
 
+    forwardPorts = lib.mkOption {
+      type = lib.types.listOf (
+        lib.types.submodule {
+          options = {
+            host.address = lib.mkOption {
+              type = lib.types.str;
+              default = "127.0.0.1";
+              description = "Host address to listen on.";
+            };
+            host.port = lib.mkOption {
+              type = lib.types.port;
+              description = "Host port to listen on.";
+            };
+            guest.port = lib.mkOption {
+              type = lib.types.port;
+              description = "Guest TCP port to forward to.";
+            };
+          };
+        }
+      );
+      default = [ ];
+      description = "Additional host TCP ports forwarded to guest TCP services.";
+    };
+
     home = lib.mkOption {
       type = lib.types.str;
       default = "/home/${config.vm.user}";
