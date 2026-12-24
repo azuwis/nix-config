@@ -41,3 +41,4 @@ soloApps
   inherit (pkgs) callPackage;
   directory = ./.;
 }) [ "default" ]
+// import ../vm { inherit pkgs; }
