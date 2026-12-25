@@ -1,11 +1,11 @@
 { home-assistant-custom-components, nix-update-script }:
 
 home-assistant-custom-components.xiaomi_miot.overridePythonAttrs (old: rec {
-  version = "1.1.6-unstable-2026-12-19";
+  version = "1.1.6-unstable-2026-12-25";
 
   src = old.src.override {
-    rev = "2d59c1ea1565458c96837a52d3cd10c04af677f3";
-    hash = "sha256-Vb9+b+bsU18CNUwQSOawsRHcsaNCvEljXNRlpJceT2U=";
+    rev = "aab0a99ce8c0a9cde1f4c003b64df8bc5a327846";
+    hash = "sha256-356wQiWXslCjMp7izQ4l/ZkDVEz5qqXA6sglcQkPxTM=";
   };
 
   passthru = (old.passthru or { }) // {
