@@ -229,6 +229,8 @@ let
       --setenv USER "''${USER:-$(id -un)}"
       --bind "$rootdir" /
       --proc /proc
+      # Hide bwrap process in the sandbox to prevent info leak
+      --tmpfs /proc/1
       --dev /dev
       --ro-bind "${penEnv}" /usr
       --ro-bind "${penNixConf}" /etc/nix
