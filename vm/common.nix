@@ -155,8 +155,9 @@ in
 
           marker=.vm-shares-mount
           IFS=: read -r -a targets <<< "$VM_SHARES"
-          tag=0
+          index=0
           for target in "''${targets[@]}"; do
+            tag="vm-shares-$index"
             if [ ! -e "$target" ]; then
               mkdir -p "$target"
               touch "$target/$marker"
@@ -166,7 +167,7 @@ in
             else
               echo "vm-shares: $target exists without $marker, not mounting" >&2
             fi
-            tag=$((tag + 1))
+            index=$((index + 1))
           done
         '';
         serviceConfig = {

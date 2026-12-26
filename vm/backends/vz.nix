@@ -19,7 +19,7 @@ let
         merged="$config.share"
         ${lib.getExe hostPkgs.jq} --arg shares "$VM_SHARES" '
           .shares = ((.shares // []) +
-            ($shares | split(":") | to_entries | map({tag: (.key | tostring), path: .value})))
+            ($shares | split(":") | to_entries | map({tag: "vm-shares-\(.key)", path: .value})))
         ' "$config" > "$merged"
         config="$merged"
       fi
