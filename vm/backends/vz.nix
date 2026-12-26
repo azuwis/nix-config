@@ -16,7 +16,7 @@ let
       config="$1"
 
       if [ -n "''${VM_SHARES:-}" ]; then
-        merged="$config.share"
+        merged="''${config%.json}-shares.json"
         ${lib.getExe hostPkgs.jq} --arg shares "$VM_SHARES" '
           .shares = ((.shares // []) +
             ($shares | split(":") | to_entries | map({tag: "vm-shares-\(.key)", path: .value})))
