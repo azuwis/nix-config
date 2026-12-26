@@ -61,6 +61,15 @@ in
       '';
     };
 
+    runner = lib.mkOption {
+      type = lib.types.package;
+      default = config.system.build.vm;
+      description = ''
+        Host package that launches the VM. Backends can wrap the generated
+        system.build.vm runner, for example to add runtime shared directories.
+      '';
+    };
+
     ssh.hostPort = lib.mkOption {
       type = lib.types.port;
       description = "Host port forwarded to the guest SSH server.";

@@ -48,7 +48,7 @@ let
     name: program:
     let
       nixos = mkNixos backend program;
-      runner = nixos.config.system.build.vm;
+      runner = nixos.config.vm.runner;
       appName = "vm-${name}";
     in
     pkgs.writeShellApplication {
