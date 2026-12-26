@@ -8,6 +8,8 @@ let
 
   backends = {
     aarch64-darwin = ./backends/vzvm.nix;
+    aarch64-linux = ./backends/qemu.nix;
+    x86_64-linux = ./backends/qemu.nix;
   };
   programs = lib.packagesFromDirectoryRecursive {
     callPackage = file: _: file;
@@ -37,6 +39,11 @@ let
               vm = {
                 user = config.my.user;
                 authorizedKeys = config.my.keys;
+              }
+              // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+                # Match the host user so shared files have the expected owner.
+                uid = lib.mkDefault config.my.uid;
+                gid = lib.mkDefault config.my.gid;
               }
               // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
                 # The default macOS user UID.
