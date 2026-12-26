@@ -118,7 +118,7 @@
   system.stateVersion = "23.11";
   systemd.enableStrictShellChecks = lib.mkDefault true;
   users.groups.${config.my.user} = {
-    gid = config.my.uid;
+    gid = config.my.gid;
   };
   users.users.${config.my.user} = {
     # `users` is the primary group of all normal users in NixOS
