@@ -6,18 +6,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "torrent-ratio";
-  version = "0.11-unstable-2026-12-14";
+  version = "0.11-unstable-2026-12-26";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "azuwis";
     repo = "torrent-ratio";
-    rev = "783d251c9550cf76ef3abe8bf1f000bd3be0a34d";
-    sha256 = "sha256-EytPXqk7KrTHjqM+inLosZnMZV9nAlvhszoNZX07o8Y=";
+    rev = "da6a808f63598696cffc1a6e3727f9a0b694d0c5";
+    sha256 = "sha256-tn+gRGnilZdNnQYpTYWcrYWAjxPtjTsjxheSqfN/Ncc=";
   };
 
-  vendorHash = "sha256-bkb3l2s1BNPsYsr74QVVR3XDWMplMpkJ7Zrnp6Kccgk=";
+  vendorHash = "sha256-eblU93LnkuCn3dLE9PgjOPivg6CSjrfVX2tZ1gMv5y8=";
 
   __darwinAllowLocalNetworking = true;
 
