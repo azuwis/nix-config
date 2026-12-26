@@ -7,7 +7,7 @@ let
   nixpkgs = inputs.nixpkgs.outPath;
 
   backends = {
-    aarch64-darwin = ./backends/vz.nix;
+    aarch64-darwin = ./backends/vzvm.nix;
   };
   programs = lib.packagesFromDirectoryRecursive {
     callPackage = file: _: file;
