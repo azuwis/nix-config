@@ -94,8 +94,6 @@ in
   );
 
   vm = {
-    # The default macOS user UID.
-    uid = lib.mkDefault 501;
     home = lib.mkDefault "/Users/${config.vm.user}";
     preStart = ''
       export VZVM_STATE_DIR="$stateDir"

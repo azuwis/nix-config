@@ -34,8 +34,14 @@ let
           (
             { config, ... }:
             {
-              vm.user = config.my.user;
-              vm.authorizedKeys = config.my.keys;
+              vm = {
+                user = config.my.user;
+                authorizedKeys = config.my.keys;
+              }
+              // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+                # The default macOS user UID.
+                uid = lib.mkDefault 501;
+              };
             }
           )
           backend

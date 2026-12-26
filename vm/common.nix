@@ -43,6 +43,15 @@ in
       description = "Additional host TCP ports forwarded to guest TCP services.";
     };
 
+    gid = lib.mkOption {
+      type = lib.types.int;
+      default = 100;
+      description = ''
+        Guest primary GID. Must match the host user's primary GID when the
+        shared filesystem uses guest credentials.
+      '';
+    };
+
     home = lib.mkOption {
       type = lib.types.str;
       default = "/home/${config.vm.user}";
