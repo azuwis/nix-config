@@ -66,7 +66,6 @@ let
     in
     pkgs.writeShellApplication {
       name = appName;
-      # `realpath -s` cleans dot segments without resolving the host's symlinks.
       runtimeInputs = [ pkgs.coreutils ];
       text = ''
         if [ "''${1:-}" = "-h" ] || [ "''${1:-}" = "--help" ]; then
@@ -83,12 +82,24 @@ let
 
         shares=""
         for path in "$@"; do
+          # Preserve logical host paths such as /etc/nixos on macOS.
+          # `realpath -s` cleans dot segments without resolving symlinks, but
+          # resolves the physical cwd for relative operands, so anchor those
+          # at $PWD first. `-m` lets a missing path reach the directory check
+          # below, which validates the normalized path that gets shared.
+          if [ -n "$path" ]; then
+            case "$path" in
+              /*) ;;
+              *) path="$PWD/$path" ;;
+            esac
+            path=$(realpath -s -m -- "$path")
+          fi
+
           if [ ! -d "$path" ]; then
             printf '%s: not a directory: %s\n' "${appName}" "$path" >&2
             exit 1
           fi
 
-          path=$(realpath -s -- "$path")
           case "$path" in
             *[[:cntrl:]]* | *\\* | *:* | *[[:space:]])
               printf '%s: unsupported character in path: %s\n' "${appName}" "$path" >&2
