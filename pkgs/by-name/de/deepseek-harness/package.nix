@@ -40,14 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
     # `dsh plugin add`. Dropping them keeps their CLI binaries out of the build.
     # See also `pnpmWorkspaces` in pnpmDeps.
     rm -r packages/subagent/subagent-claude-code packages/subagent/subagent-codex
-    # The experimental OAR provider is optional too, but its permission-mode
-    # e2e test imports the claude-code test fixture removed above, so the host
-    # aggregate typecheck fails while it stays.
-    rm -r packages/experimental/subagent-oar
+    # The experimental OAR provider's permission-mode e2e test imports the
+    # claude-code test fixture removed above, so drop that test to keep the
+    # host aggregate typecheck working.
+    rm packages/experimental/subagent-oar/tests/permission-mode.e2e.ts
     substituteInPlace tsconfig.host.json \
       --replace-fail "    { \"path\": \"./packages/subagent/subagent-claude-code\" }," "" \
-      --replace-fail "    { \"path\": \"./packages/subagent/subagent-codex\" }," "" \
-      --replace-fail "    { \"path\": \"./packages/experimental/subagent-oar\" }," ""
+      --replace-fail "    { \"path\": \"./packages/subagent/subagent-codex\" }," ""
 
     # apps/cli/package.json still declares its dependencies with `workspace:`
     # ranges, so the resolver would treat this tree as a source checkout and
@@ -98,18 +97,19 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    # test-support is a leaf and drags vitest, vite and esbuild in with it.
-    rm -r packages/test-support
-
     # Replace pnpmConfigHook's dev+prod strict node_modules with the
     # production-only flat one the shipped tree needs, restricted to the CLI's
     # dependency closure. --prod drops the dev dependencies, hoisting keeps
-    # peer dependencies resolvable. The reinstall also discards
+    # peer dependencies resolvable. Excluding the test-support workspaces keeps
+    # their vitest/vite/esbuild dependencies out of the closure, but the
+    # directory still has to stay in the tree for the frozen-lockfile check
+    # against the root devDependencies. The reinstall also discards
     # pnpmConfigHook's patched shebangs, which is fine because nothing runs
     # node_modules/.bin.
     find . -name node_modules -type d -prune -exec rm -r {} +
     pnpm install --prod --offline --ignore-scripts --frozen-lockfile --shamefully-hoist \
-      --filter '@deepseek-ai/dsh...'
+      --filter '@deepseek-ai/dsh...' \
+      --filter '!{packages/test-support/*}'
 
     # pnpm's bundled node-gyp needs the nixpkgs Node headers.
     export npm_config_nodedir=${nodejs}
