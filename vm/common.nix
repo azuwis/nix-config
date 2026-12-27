@@ -157,8 +157,9 @@ in
 
     # Shared directories are mounted at their original host paths. The
     # launcher writes a VM_SHARES environment file to the runtime share, and
-    # this service mounts the listed paths. Only mount targets the service
-    # created itself, so existing guest directories are never hidden.
+    # this service mounts the listed paths. Missing or empty targets are
+    # mountpoints, while targets with content are guest directories and are
+    # left alone.
     systemd.services = {
       vm-shares = {
         after = [ "local-fs.target" ];
@@ -171,21 +172,29 @@ in
             exit 0
           fi
 
-          marker=.vm-shares-mount
+          shopt -s nullglob dotglob
           IFS=: read -r -a targets <<< "$VM_SHARES"
           index=0
           for target in "''${targets[@]}"; do
             tag="vm-shares-$index"
+            index=$((index + 1))
+
             if [ ! -e "$target" ]; then
               mkdir -p "$target"
-              touch "$target/$marker"
             fi
-            if [ -e "$target/$marker" ]; then
-              mount -t virtiofs "$tag" "$target" || echo "vm-shares: failed to mount $tag at $target" >&2
-            else
-              echo "vm-shares: $target exists without $marker, not mounting" >&2
+
+            if [ -L "$target" ] || [ ! -d "$target" ]; then
+              echo "vm-shares: $target is not a directory, not mounting" >&2
+              continue
             fi
-            index=$((index + 1))
+
+            entries=("$target"/*)
+            if [ "''${#entries[@]}" -ne 0 ]; then
+              printf 'vm-shares: %s is not empty, not mounting. Force mount with: mount -t virtiofs %q %q\n' "$target" "$tag" "$target" >&2
+              continue
+            fi
+
+            mount -t virtiofs "$tag" "$target" || echo "vm-shares: failed to mount $tag at $target" >&2
           done
         '';
         serviceConfig = {
