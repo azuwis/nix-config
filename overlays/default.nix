@@ -106,6 +106,10 @@ in
           name = "${finalAttrs.pname}-${finalAttrs.version}-vendor";
           hash = "sha256-+ZwH33khRkXmXKgh3qdGOl2563ICifgcrYskOS1ScVU=";
         };
+        postPatch = (prevAttrs.postPatch or "") + ''
+          substituteInPlace src/actor/reactor/animation/mod.rs \
+            --replace-fail '&& !reduce_motion_enabled()' ""
+        '';
         doCheck = false;
       }
     );
