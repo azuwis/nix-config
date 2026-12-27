@@ -1,6 +1,7 @@
 #compdef os
 
 zstyle ":completion:*:*:os:*" use-cache on
+zstyle ":completion:*:*:os:*" cache-policy _os_apps_cache_policy
 
 _os() {
   local curcontext="$curcontext" state line ret=1
@@ -56,6 +57,7 @@ _os_subcommands() {
     'switch:build and activate'
     'slb:alias for show-local-builds'
     'show-local-builds:show derivations built locally'
+    'shell:run an app in a nix shell'
     'u:alias for nixlock-update'
     'update:alias for nixlock-update'
     'nixlock-update:update input lock'
@@ -66,19 +68,21 @@ _os_subcommands() {
 
 _os_dispatch() {
   case "$1" in
-  b|build|s|switch|d|diff|l|list|ci|cd|configdiff)
+  b|build|s|switch|d|diff|ci|cd|configdiff)
     _os_hosts
     ;;
   dp|deploy)
     _arguments \
       '-f[skip confirmation]' \
-      '::host:_os_hosts'
+      '*: :_os_hosts'
     ;;
   dry)
     _os_dry
     ;;
-  r|run)
-    _os_apps
+  r|run|shell)
+    _arguments \
+      '1:app:_os_apps' \
+      '*:arg:_files'
     ;;
   u|lu|update|nixlock-update)
     _os_inputs
@@ -130,26 +134,8 @@ _os_dry() {
   return ret
 }
 
-_os_config() {
-  if [[ -n $_os_config_cache ]]; then
-    echo "$_os_config_cache"
-    return
-  fi
-  local script last_line
-  script=${commands[os]:A}
-  last_line=${${(f)"$(<$script)"}[-1]}
-  if [[ $last_line == exec\ * ]]; then
-    script=${last_line#exec }
-    script=${script% \"\$@\"}
-    script=${script:A}
-  fi
-  _os_config_cache=${script:h:h}
-  echo "$_os_config_cache"
-}
-
 _os_hosts() {
-  local config hosts
-  config=$(_os_config)
+  local config=/etc/nixos hosts
   hosts=(${config}/hosts/*.nix(N:t:r))
   hosts=(${hosts:#hardware-*})
   hosts=(${hosts:#disk-*})
@@ -157,38 +143,63 @@ _os_hosts() {
   _describe -t hosts 'host' hosts
 }
 
+_os_apps_cache_policy() {
+  local cache_path=$1 config=/etc/nixos
+
+  local -a paths
+  paths=(
+    $config/apps(N/)
+    $config/inputs/lock.nix(N)
+    $config/common/default.nix(N)
+    $config/common/packages/default.nix(N)
+    $config/pkgs/by-name(N/)
+    $config/pkgs/by-name/*(N/)
+    $config/pkgs/by-name/*/*(N/)
+    $config/vm/programs(N/)
+  )
+
+  local entry
+  for entry in $paths; do
+    [[ $entry -nt $cache_path ]] && return 0
+  done
+
+  return 1
+}
+
 _os_apps() {
-  local config apps cache_id
-  config=$(_os_config)
+  local config=/etc/nixos apps cache_id output
   cache_id="os-apps"
 
   if ! _retrieve_cache "$cache_id"; then
-    apps=(${(f)"$(
-      nix-instantiate --eval --raw --expr "
+    if output=$(
+      nix-instantiate --eval --raw --argstr config "$config" --expr "
+        { config }:
         let
-          pkgs = import $config/pkgs { };
+          pkgs = import (config + \"/pkgs\") { };
           inherit (pkgs) lib;
-          overlayAttrs = lib.composeManyExtensions (import $config/overlays) { } { };
+          overlayAttrs = lib.composeManyExtensions (import (config + \"/overlays\")) { } { };
           runnable = builtins.filter (name:
             pkgs.\${name}.meta.mainProgram or null != null
           ) (builtins.attrNames overlayAttrs);
-          appNames = builtins.attrNames (import $config/apps { inherit pkgs; });
+          appNames = builtins.attrNames (import (config + \"/apps\") { inherit pkgs; });
         in
         builtins.concatStringsSep \"\n\" (lib.unique (appNames ++ runnable))
       " 2>/dev/null
-    )"})
-    _store_cache "$cache_id" apps
+    ) && [[ -n $output ]]; then
+      apps=(${(f)output})
+      _store_cache "$cache_id" apps
+    fi
   fi
 
   _describe -t apps 'app' apps
 }
 
 _os_inputs() {
-  local config inputs
-  config=$(_os_config)
+  local config=/etc/nixos inputs
   inputs=(${(f)"$(
-    nix-instantiate --eval --raw --expr "
-      builtins.concatStringsSep \"\n\" ([\"all\"] ++ builtins.attrNames (import $config/inputs/inputs.nix))
+    nix-instantiate --eval --raw --argstr config "$config" --expr "
+      { config }:
+      builtins.concatStringsSep \"\n\" ([\"all\"] ++ builtins.attrNames (import (config + \"/inputs/inputs.nix\")))
     " 2>/dev/null
   )"})
   inputs+=(${${inputs:#all}/#/-})
