@@ -92,8 +92,16 @@
       proxyWebsockets = true;
       recommendedProxySettings = false;
       extraConfig = ''
+        # Any proxy_set_header here replaces the headers from the http-level
+        # recommendedProxySettings. Repeat them so the client address and
+        # request scheme still reach the service.
         proxy_set_header Host 127.0.0.1;
         proxy_set_header Origin "http://127.0.0.1";
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Server $hostname;
       '';
     };
   };
