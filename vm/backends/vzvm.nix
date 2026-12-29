@@ -56,6 +56,7 @@ in
       console = "log";
       # Relative to VZVM_STATE_DIR, so installed packages persist.
       diskImage = "disk.img";
+      idleTimeout = 1800;
       package = vzvm;
       forwardPorts = [
         {
