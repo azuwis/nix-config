@@ -1,0 +1,61 @@
+# Rerun failed jobs that never started, and clean up its completed runs
+
+name: Rerun jobs without runners
+
+on:
+  workflow_run:
+    workflows:
+      - Build hosts
+      - Build package
+    types:
+      - completed
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rerun:
+    if: >-
+      ${{
+        github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'failure' &&
+        github.event.workflow_run.run_attempt < 3 &&
+        github.event.workflow_run.head_repository.full_name == github.repository
+      }}
+    runs-on: ubuntu-slim
+    permissions:
+      actions: write
+    steps:
+      - name: Rerun failed jobs that never started
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          # Both workflows have fewer than 100 jobs, so a single page is enough.
+          rerun=$(gh api --jq '
+            [.jobs[] | select(.conclusion != "success" and .conclusion != "skipped")] as $bad
+            | ($bad | length) > 0 and all($bad[]; ((.steps // []) | length) == 0)
+          ' "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/attempts/${RUN_ATTEMPT}/jobs?per_page=100")
+          if [ "$rerun" = true ]; then
+            echo "Rerun run ${RUN_ID} (attempt ${RUN_ATTEMPT})." >>"$GITHUB_STEP_SUMMARY"
+            gh run rerun "${RUN_ID}" --failed --repo "${GITHUB_REPOSITORY}"
+          fi
+  cleanup:
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-slim
+    permissions:
+      actions: write
+    steps:
+      - name: Delete completed rerun runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow rerun.yml \
+            --status completed --limit 1000 --json databaseId \
+            --jq '.[].databaseId' |
+          while read -r id; do
+            gh run delete "$id" --repo "$GITHUB_REPOSITORY"
+          done
