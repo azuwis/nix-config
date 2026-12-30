@@ -37,5 +37,19 @@ in
     # `/usr/bin/top` is setuid on macOS, ncurses ignores `TERMINFO` and
     # `TERMINFO_DIRS` there, and its built-in directories lack `xterm-kitty`
     environment.shellAliases.top = "TERM=xterm-256color /usr/bin/top";
+
+    # nix-darwin's zsh module is disabled above, so its known hashes for
+    # /etc/zsh files are not applied. These are the macOS hashes from
+    # nix-darwin/modules/programs/zsh/default.nix. Keep them in sync when
+    # updating nix-darwin.
+    environment.etc."zprofile".knownSha256Hashes = [
+      "0235d3c1b6cf21e7043fbc98e239ee4bc648048aafaf6be1a94a576300584ef2" # macOS
+      "f320016e2cf13573731fbee34f9fe97ba867dd2a31f24893d3120154e9306e92" # macOS 26b1 and higher
+    ];
+
+    environment.etc."zshrc".knownSha256Hashes = [
+      "fb5827cb4712b7e7932d438067ec4852c8955a9ff0f55e282473684623ebdfa1" # macOS
+      "4d1ab5704f9d167a042fecac0d056c8a79a8ebd71e032d3489536c8db9ffe3e0" # macOS 26b1 and higher
+    ];
   };
 }
