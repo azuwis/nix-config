@@ -98,6 +98,6 @@ Three variants, selected by hostname against `flakes/solo.nix`, with a `/nix/sto
 Workflows in `.github/workflows/`:
 
 - `host.yml`: builds a host matrix with hestia, appends closure sizes to `data.csv` on `gh-pages`
-- `update.yml`: automated package updates pushed via SSH deploy keys rather than `GITHUB_TOKEN`, so PRs trigger downstream CI
-- `package.yml`: builds single packages with a platform-skip cache
+- `update.yml`: automated package updates pushed via SSH deploy keys rather than `GITHUB_TOKEN`, so PRs trigger downstream CI, with supported platforms encoded in PR bodies
+- `package.yml`: builds single packages for the platforms selected by PR body markers
 - `gc.yml`: runs `hestia gc` to keep the cache within GitHub's quota

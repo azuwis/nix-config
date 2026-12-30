@@ -5,8 +5,31 @@ set -o pipefail
 git remote set-head origin --auto
 default_branch=$(git rev-parse --abbrev-ref origin/HEAD)
 
+package_platforms() {
+  local platform
+  platform=$(nix-instantiate --eval --strict --argstr package "$1" --expr '
+  { package }:
+  let
+    pkgs = import ./pkgs { config.allowUnsupportedSystem = true; };
+    lib = pkgs.lib;
+    pkg = lib.attrByPath (lib.splitString "." package) null pkgs;
+    available = system: pkg != null && lib.meta.availableOn (lib.systems.elaborate system) pkg;
+    linux = available "x86_64-linux";
+    darwin = available "aarch64-darwin";
+  in
+  if linux && darwin then "all"
+  else if linux then "linux"
+  else if darwin then "darwin"
+  else "none"
+  ') || return 1
+  platform=${platform#\"}
+  platform=${platform%\"}
+  printf '%s\n' "$platform"
+}
+
 generate_body() {
   package="$1"
+  local platform
   re_from='^- +rev = "([0-9a-f]{40})"'
   re_to='^\+ +rev = "([0-9a-f]{40})"'
   while read -r line; do
@@ -21,6 +44,8 @@ generate_body() {
   fi
   ./scripts/update -i "$package" | sed "/^Git: / s|\.git$|$compare|"
   echo "Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+  platform=$(package_platforms "$package") || platform=all
+  echo "<!-- platform:${platform} -->"
 }
 
 try_update() {

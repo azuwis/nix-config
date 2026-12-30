@@ -27,66 +27,66 @@ jobs:
   build:
     permissions:
       actions: read
-    if: ${{ startsWith(github.head_ref, 'update/') || inputs.package }}
+    if: >-
+      ${{
+        (
+          github.event_name == 'pull_request' &&
+          startsWith(github.head_ref, 'update/') &&
+          !contains(github.event.pull_request.body, '<!-- platform:none -->')
+        ) ||
+        inputs.package
+      }}
     strategy:
       fail-fast: false
       matrix:
         os: >-
           ${{ fromJSON(
-            inputs.os == 'linux' && '["ubuntu-latest"]' || (
-            inputs.os == 'darwin' && '["macos-latest"]' || (
-            '["ubuntu-latest", "macos-latest"]'
-          ))) }}
+            (
+              github.event_name == 'workflow_dispatch' &&
+              (
+                inputs.os == 'linux' && '["ubuntu-latest"]' ||
+                inputs.os == 'darwin' && '["macos-latest"]' ||
+                '["ubuntu-latest", "macos-latest"]'
+              )
+            ) || (
+              github.event_name == 'pull_request' &&
+              (
+                contains(github.event.pull_request.body, '<!-- platform:all -->') && '["ubuntu-latest", "macos-latest"]' ||
+                contains(github.event.pull_request.body, '<!-- platform:linux -->') && '["ubuntu-latest"]' ||
+                contains(github.event.pull_request.body, '<!-- platform:darwin -->') && '["macos-latest"]' ||
+                '["ubuntu-latest", "macos-latest"]'
+              )
+            )
+          ) }}
     runs-on: ${{ matrix.os }}
     steps:
       - env:
           PACKAGE: ${{ inputs.package }}
         run: echo "PACKAGE=${PACKAGE:-${GITHUB_HEAD_REF#update/}}" >> "$GITHUB_ENV"
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        id: skip
-        with:
-          key: &key package-skip-build-${{ env.PACKAGE }}-${{ runner.os }}-${{ runner.arch }}
-          path: ~/package-skip-build
-      - run: echo "::notice::Early skip build from cache"
-        if: ${{ steps.skip.outputs.cache-hit == 'true' }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: &build ${{ steps.skip.outputs.cache-hit != 'true' }}
         with:
           persist-credentials: false
       - uses: azuwis/actions/nix@main
-        if: *build
       - uses: azuwis/actions/debug@main
-        if: ${{ inputs.debug && steps.skip.outputs.cache-hit != 'true' }}
+        if: ${{ inputs.debug }}
       - uses: Mic92/hestia@dfed9ced335d28978ba74e513939a10db1f71025 # v3.1.0
-        if: *build
         with:
           upstream-cache-filter: true
       - name: Build
-        if: *build
         shell: bash
         run: |
           package=$PACKAGE
-          meta=$(nix-instantiate --argstr package "$package" --eval --expr '
+          has_tests=$(nix-instantiate --argstr package "$package" --eval --expr '
           { package }:
           let
             pkgs = import ./pkgs { };
             inherit (pkgs) lib;
             pkg = lib.attrByPath (lib.splitString "." package) null pkgs;
           in
-          lib.concatStringsSep " " [
-            (lib.boolToString (lib.meta.availableOn pkgs.stdenv.hostPlatform pkg))
-            (lib.boolToString (pkg ? tests))
-          ]
+          lib.boolToString (pkg ? tests)
           ')
-          meta=${meta#\"}
-          meta=${meta%\"}
-          read -r available has_tests <<<"$meta"
-          if [ "$available" = false ]; then
-            echo "::notice::Skip build, wrong platform"
-            echo "CACHE_NEED_UPDATE=no" >>"$GITHUB_ENV"
-            touch ~/package-skip-build
-            exit
-          fi
+          has_tests=${has_tests#\"}
+          has_tests=${has_tests%\"}
           echo "::group::Build $package"
           nix-build pkgs --attr "$package"
           echo "::endgroup::"
@@ -103,8 +103,3 @@ jobs:
           echo "::group::List files of $package"
           tree -a result*
           echo "::endgroup::"
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: ${{ env.CACHE_NEED_UPDATE == 'no' }}
-        with:
-          key: *key
-          path: ~/package-skip-build
