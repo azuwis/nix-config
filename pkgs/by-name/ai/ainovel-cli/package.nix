@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "ainovel-cli";
-  version = "0.7.10";
+  version = "1.0.0";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
     owner = "voocel";
     repo = "ainovel-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KewmhWZfhuQCSbihPscX0Ln0UE3FyOGpf+/P/lmv0Ik=";
+    hash = "sha256-Lg5r40Pt4L9Xv8aCTe+9hffzHA2PzAVwuOpQSmn9OM4=";
   };
 
-  vendorHash = "sha256-A1mr3jJ15kEGpco/jdAi45If5axjh3LOjtdg5zAKdiY=";
+  vendorHash = "sha256-rLvVwUryecpQX8vvkxJwjLlETx/gkaOL0kAQrSyQPKQ=";
 
   subPackages = [ "cmd/ainovel-cli" ];
 
